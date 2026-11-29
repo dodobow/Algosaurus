@@ -15,7 +15,9 @@ export class LatestRequest {
 }
 
 export function showError(target, error) {
-    target.textContent = error.message || '처리 중 오류가 발생했어.';
+    const message = textElement('span', error.message || '처리 중 오류가 발생했습니다.');
+    message.style.color = 'red';
+    target.replaceChildren(message);
     target.setAttribute('role', 'alert');
 }
 

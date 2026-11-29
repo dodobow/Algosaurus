@@ -13,7 +13,7 @@ test('restored rating results keep the request settings and make one fetch', asy
     globalThis.fetch = async input => {
         calls++;
         assert.equal(new URL(input).searchParams.get('difficulty'), '2');
-        return { ok: true, json: async () => ({ ratingModel: 'legacy-tag-v1', settings }) };
+        return { ok: true, json: async () => ({ ratingModel: 'original-product-v1', settings }) };
     };
     assert.deepEqual((await api.analyze(settings)).settings, settings);
     assert.equal(calls, 1);

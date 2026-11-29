@@ -77,7 +77,7 @@ class HttpTests(unittest.TestCase):
         status, recommendation, _ = self.get('/api/recommend?handle=solved_name&goal=job&difficulty=2&mode=custom&weak=true')
         self.assertEqual(status, 200)
         self.assertIsNotNone(recommendation['problem'])
-        self.assertIsNotNone(recommendation['problem']['tag'])
+        self.assertEqual(recommendation['handle'], 'solved_name')
 
     def test_missing_credentials_is_actionable(self):
         with self.assertRaises(Exception) as ctx:

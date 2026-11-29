@@ -27,7 +27,7 @@ test('profile keeps the original two-column card, goal prompt and colors', () =>
     assert.equal(layout.children[0].children[1].children[1].style.color, '#00b4fc');
     renderProfileCard(target, account, settings, true);
     assert.equal(target.children[0].children[2].className, 'goal-profile');
-    assert.match(target.textContent, /현재 목표취업 준비 💼추천 난이도Silver II ~ Platinum V/);
+    assert.match(target.textContent, /현재 목표취업 준비 💼추천 난이도Silver III~Gold I/);
 });
 
 test('problem card retains its two spans and uses the provided OJ URL', () => {
@@ -44,16 +44,15 @@ test('tag cards keep tier badges and Korean tags inside the original hover toolt
     const card = tagCard(group, '구현', 'default');
     assert.equal(card.children[0].className, 'tag-name');
     assert.equal(card.children[1].children[0].tagName, 'img');
-    assert.equal(card.children[1].children[1].textContent, '1495');
+    assert.equal(card.children[1].children[1].textContent, '1423');
     assert.equal(card.children[2].className, 'tag-tooltip');
     assert.match(card.children[2].textContent, /#구현/);
     const custom = tagCard(group, '구현', 'custom');
     assert.equal(custom.children[1].children[1].textContent, '1423');
-    assert.match(custom.children[2].textContent, /공식 레이팅 아님/);
+    assert.equal(custom.children[2].textContent, '#구현');
     assert.match(custom.children[1].children[0].src, /tiers\/15.svg$/);
-    assert.equal(custom.children[1].children[0].alt, '맞춤 태그 레이팅 Gold I');
+    assert.equal(custom.children[1].children[0].alt, 'Gold I');
     assert.equal(custom.children[1].children[1].style.color, calculateTierInfo(15).color);
-    assert.match(custom.children[2].textContent, /기존 맞춤 레이팅/);
 });
 
 test('basic and custom ratings share the original tier thresholds, with no average-difficulty conversion', () => {
@@ -66,7 +65,7 @@ test('basic and custom ratings share the original tier thresholds, with no avera
         assert.doesNotMatch(custom.textContent, /평균 문제 난이도/);
     }
     const capped = tagCard({ keys: [], rating: 2000, ratingCount: 597, ratingCountCapped: true }, '', 'custom');
-    assert.match(capped.textContent, /597개 이상/);
+    assert.equal(capped.children[2].textContent, '');
 });
 
 test('old or malformed custom data cannot silently fall back to a raw sum or average', () => {

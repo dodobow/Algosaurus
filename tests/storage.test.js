@@ -19,7 +19,7 @@ test('legacy BOJ settings migrate only through verified OJ linkage', () => {
 });
 test('first run and malformed settings have safe defaults', () => {
     assert.equal(normalizeSettings({}).difficulty, 0);
-    assert.equal(normalizeSettings({ goal_x: '<script>', diff_x: 'NaN' }, 'x').goal, 'contest');
+    assert.equal(normalizeSettings({ goal_x: '<script>', diff_x: 'NaN' }, 'x').goal, '');
     assert.equal(normalizeSettings({ diff_x: 'NaN' }, 'x').difficulty, 0);
 });
 test('cache context varies by account and every setting', () => {

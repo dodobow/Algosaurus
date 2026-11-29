@@ -3,9 +3,9 @@ export function normalizeSettings(raw, handle = raw.solvedId || '') {
     const diff = Number(raw[`diff_${handle}`] ?? 0);
     return {
         handle,
-        goal: ['beginner', 'job', 'contest'].includes(goal) ? goal : 'contest',
+        goal: ['beginner', 'job', 'contest'].includes(goal) ? goal : '',
         difficulty: Number.isInteger(diff) ? Math.max(-2, Math.min(2, diff)) : 0,
-        mode: raw[`mode_${handle}`] === true ? 'custom' : 'default',
+        mode: raw[`mode_${handle}`] ? 'custom' : 'default',
     };
 }
 
@@ -41,7 +41,7 @@ export async function saveSettings(handle, changes) {
     const names = { goal: 'goal', difficulty: 'diff', mode: 'mode' };
     const values = {};
     for (const [key, value] of Object.entries(changes)) {
-        if (names[key]) values[`${names[key]}_${handle}`] = key === 'mode' ? value === 'custom' : value;
+        if (names[key]) values[`${names[key]}_${handle}`] = key === 'mode' ? value === 'custom' : key === 'difficulty' ? String(value) : value;
     }
     await chrome.storage.local.set(values);
 }
