@@ -5,13 +5,13 @@ from pathlib import Path
 
 from server.api import ApiError
 from server.service import Service, recommend_range
-from tests.fixtures import FixtureApi, problem
+from tests.fixtures import FixtureApi, problem, make_service
 
 
 class RecommendationTests(unittest.TestCase):
     def setUp(self):
         self.api = FixtureApi()
-        self.service = Service(self.api)
+        self.service = make_service(self.api)
 
     def test_profile_separates_accounts(self):
         profile = self.service.profile('solved_name')
@@ -31,10 +31,8 @@ class RecommendationTests(unittest.TestCase):
         self.api.problems = []
         self.assertIsNone(self.service.recommend({'handle': 'solved_name'})['problem'])
 
-    def test_missing_weak_analysis(self):
-        with self.assertRaises(ApiError) as ctx:
-            self.service.recommend({'handle': 'solved_name', 'weak': 'true'})
-        self.assertEqual(ctx.exception.code, 'ANALYSIS_REQUIRED')
+    def test_saved_profile_can_recommend_weak_tags_before_dashboard_opens(self):
+        self.assertIsNotNone(self.service.recommend({'handle': 'solved_name', 'weak': 'true'})['problem'])
 
     def test_diagnostics_cannot_silently_drop_exclusion(self):
         self.api.diagnostics = [{'code': 'unknown-handle', 'severity': 'warning'}]
@@ -57,6 +55,7 @@ class RecommendationTests(unittest.TestCase):
 
     def test_private_tier_is_not_used_as_zero(self):
         self.api.user['tier'] = None
+        self.service.refresh('solved_name')
         with self.assertRaises(ApiError) as ctx:
             self.service.recommend({'handle': 'solved_name'})
         self.assertEqual(ctx.exception.code, 'TIER_UNAVAILABLE')

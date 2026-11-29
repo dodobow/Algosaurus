@@ -46,8 +46,12 @@ async function setup(raw = {}, fetcher = async url => url.pathname === '/api/pro
         },
         runtime: { openOptionsPage() {} },
     };
-    globalThis.fetch = async input => {
-        const data = await fetcher(new URL(input));
+    globalThis.fetch = async (input, options) => {
+        const url = new URL(input);
+        if (url.pathname === '/api/profile/refresh') {
+            url.pathname = '/api/profile'; url.searchParams.set('handle', JSON.parse(options.body).handle);
+        }
+        const data = await fetcher(url);
         return { ok: !data.error, json: async () => data };
     };
     await import(`../popup/popup.js?test=${serial++}`);

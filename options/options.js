@@ -10,7 +10,6 @@ const innerAnalysis = new LatestRequest();
 let profile = null;
 let currentSettings;
 let selectedGoal = false;
-let analysisTimer;
 let analysisContext;
 
 const GOAL_MESSAGES = {
@@ -25,7 +24,6 @@ function spinner(target, text) {
 }
 
 function resetAnalysis() {
-    clearTimeout(analysisTimer);
     analysis.cancel();
     analysisContext = undefined;
     $('analysis-result').style.display = 'none';
@@ -77,7 +75,7 @@ async function analyze() {
     analysisContext = analysisContextKey(settings);
     const account = profile;
     try {
-        const result = await api.tags(settings, request);
+        const result = await api.tags({ ...settings, ...(account.snapshotAt !== undefined ? { snapshotAt: account.snapshotAt } : {}), ...(account.snapshotRevision ? { snapshotRevision: account.snapshotRevision } : {}) }, request);
         const latest = await readSettings();
         if (!request.current() || profile !== account || analysisContextKey(settings) !== analysisContextKey(latest)) return;
         if (result.profileId !== account.id || result.handle !== settings.handle) throw new Error('계정 정보가 변경되었습니다. 프로필을 다시 조회해주세요.');
@@ -96,7 +94,7 @@ async function analyzeInner() {
     spinner($('inner-loading'), '내 진짜 실력을 파헤치는 중...');
     $('inner-result').style.display = 'none';
     try {
-        const result = await api.inner({ ...currentSettings }, request);
+        const result = await api.inner({ ...currentSettings, ...(account.snapshotAt !== undefined ? { snapshotAt: account.snapshotAt } : {}), ...(account.snapshotRevision ? { snapshotRevision: account.snapshotRevision } : {}) }, request);
         if (!request.current() || profile !== account) return;
         renderInner($('inner-comment'), $('inner-rating-text'), result.inner);
         $('inner-loading').style.display = 'none';
@@ -125,7 +123,7 @@ async function reload() {
         return;
     }
     try {
-        const data = raw.savedProfile?.handle === currentSettings.handle ? raw.savedProfile : await api.profile(currentSettings.handle, request);
+        const data = await api.profile(currentSettings.handle, request);
         if (!request.current()) return;
         profile = data;
         const handle = textElement('span', data.handle);

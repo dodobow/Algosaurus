@@ -10,12 +10,19 @@ from server.app import handler_for
 from server.api import SolvedApi
 from server.config import load_env
 from server.service import Service
+from server.snapshots import SnapshotStore
 from .fixtures import FixtureApi
 
 
 ROOT = Path(__file__).resolve().parents[1]
 def handler_with_assets(service):
     class DemoHandler(handler_for(service)):
+        def origin(self):
+            origin = self.headers.get('Origin')
+            if origin == f'http://127.0.0.1:{self.server.server_port}':
+                return origin
+            return super().origin()
+
         def do_GET(self):
             path = urlsplit(self.path).path.lstrip('/')
             if path.startswith('api/') or path == 'health':
@@ -52,7 +59,8 @@ if __name__ == '__main__':
         api = SolvedApi(os.environ.get('SOLVED_CLIENT_ID', ''), os.environ.get('SOLVED_CLIENT_SECRET', ''))
     else:
         api = FixtureApi()
-    server = ThreadingHTTPServer(('127.0.0.1', 8765), handler_with_assets(Service(api)))
+    store = SnapshotStore(os.environ.get('DATA_PATH', '.local/algosaurus.sqlite3')) if args.live else SnapshotStore()
+    server = ThreadingHTTPServer(('127.0.0.1', 8765), handler_with_assets(Service(api, store, int(os.environ.get('DAILY_REFRESH_LIMIT', '20')))))
     mode = 'LIVE API / Chrome storage shim' if args.live else 'MOCK API ONLY'
     print(f'{mode}: http://127.0.0.1:8765/popup/popup.html', flush=True)
     try:
@@ -61,3 +69,4 @@ if __name__ == '__main__':
         pass
     finally:
         server.server_close()
+        store.close()

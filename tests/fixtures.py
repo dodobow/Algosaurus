@@ -16,6 +16,7 @@ PROFILE = {
 
 def problem(number=777, sub="a", level=7, tags=None):
     return {"id": number * 10 + len(sub), "problemId": number, "subId": sub, "level": level,
+            "judgeIds": [{'ojId': 'boj', 'problemId': str(number), 'subId': sub, 'solverCount': 1000}],
             "givesNoRating": False, "titles": [{"language": "ko", "title": "모의 문제"}],
             "tags": [{"key": key} for key in (tags or ["dp"])], "userStatus": None,
             "ojLinks": [{"ojId": "boj", "nativeProblemId": "1000", "url": "https://www.acmicpc.net/problem/1000"}]}
@@ -47,6 +48,8 @@ class FixtureApi:
             if params.get('q', '').startswith('@'):
                 tags = re.findall(r'#([\w-]+)', params['q'])
                 solved = [p for p in self.solved if not tags or any(tag['key'] in tags for tag in p['tags'])]
+                if 'in:boj' in params.get('q', ''):
+                    solved = [p for p in solved if any(judge.get('ojId') == 'boj' for judge in p.get('judgeIds', []))]
                 page = params.get('page', 1)
                 items, total = solved[(page - 1) * 50:page * 50], len(solved)
             else:
@@ -58,3 +61,16 @@ class FixtureApi:
         if path == '/tags':
             return json.loads((Path(__file__).parent / 'data' / 'tags-v4.json').read_text(encoding='utf-8'))
         raise AssertionError((path, params))
+
+
+def make_service(api=None):
+    import time
+    from server.service import Service
+    api = api or FixtureApi()
+    service = Service(api)
+    now = time.time()
+    token = service.store.reserve(api.user['id'], now, 20)
+    service.store.save({'version': 1, 'scope': 'boj', 'profile': deepcopy(api.user), 'catalog': api.get('/tags')['tags'],
+                        'problems': deepcopy(api.solved), 'updatedAt': now}, token)
+    api.calls.clear()
+    return service

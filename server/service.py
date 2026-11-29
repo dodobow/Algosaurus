@@ -6,10 +6,10 @@ from concurrent.futures import Future, TimeoutError as FutureTimeout
 from urllib.parse import quote
 
 from .api import ApiError
-from .cache import SharedCache
+from .snapshots import SnapshotStore
 from .analysis import (
     canonical_groups, tag_queries, unique_rated, classify_groups, inner_score,
-    legacy_tag_rating, RATING_MODEL, BONUS_SATURATION_COUNT,
+    legacy_tag_rating, RATING_MODEL,
 )
 
 
@@ -64,19 +64,95 @@ def handle_value(value):
 
 
 class Service:
-    def __init__(self, api):
+    def __init__(self, api, store=None, daily_limit=20, clock=time.time):
         self.api = api
         self.lock = threading.Lock()
-        self.analysis_cache = {}
-        self.pending = {}
-        self.tags = SharedCache(86400, 1)
-        self.profiles = SharedCache(30, 64)
-        self.pages = SharedCache(900, 512)
-        self.inner_cache = SharedCache(900, 64)
+        self.store = store if store is not None else SnapshotStore()
+        self.daily_limit = daily_limit
+        self.clock = clock
+        self.refresh_pending = {}
 
     def profile(self, handle):
         handle = handle_value(handle)
-        return self.profiles.get(handle, lambda: self._profile(handle))
+        snapshot = self.snapshot(handle)
+        return self.profile_response(snapshot)
+
+    def snapshot(self, handle):
+        data = self.store.read(handle_value(handle))
+        if not data:
+            raise ApiError(409, 'SNAPSHOT_REQUIRED', '저장된 프로필이 없습니다. 조회 버튼을 눌러 먼저 갱신해주세요.')
+        return data
+
+    def profile_response(self, snapshot):
+        return {**snapshot['profile'], 'snapshotAt': snapshot['updatedAt'],
+                'snapshotRevision': snapshot.get('revision'),
+                'refreshQuota': self.store.quota(snapshot['profile']['id'], self.clock(), self.daily_limit)}
+
+    def refresh(self, handle):
+        handle = handle_value(handle)
+        key = handle.lower()
+        with self.lock:
+            if key in self.refresh_pending:
+                pending, owner = self.refresh_pending[key], False
+            else:
+                pending, owner = Future(), True
+                self.refresh_pending[key] = pending
+        if not owner:
+            try:
+                return pending.result(timeout=600)
+            except FutureTimeout:
+                raise ApiError(503, 'REFRESH_BUSY', '같은 프로필을 갱신 중입니다. 잠시 후 다시 확인해주세요.') from None
+        token = None
+        try:
+            previous = self.store.read(handle)
+            if previous:
+                self.store.check_limit(previous['profile']['id'], self.clock(), self.daily_limit)
+            profile = self._profile(handle)
+            token = self.store.reserve(profile['id'], self.clock(), self.daily_limit)
+            catalog = self.api.get('/tags').get('tags')
+            if not isinstance(catalog, list):
+                raise ApiError(502, 'INVALID_TAGS', '태그 목록을 읽을 수 없어.')
+            canonical_groups(catalog, 'default', '')
+            for goal in ('beginner', 'job', 'contest'):
+                canonical_groups(catalog, 'custom', goal)
+            problems = self.collect_solved(profile['handle'])
+            known_keys = {tag['key'] for tag in catalog}
+            for problem in problems:
+                if (not isinstance(problem.get('tags'), list)
+                        or any(not isinstance(tag, dict) or tag.get('key') not in known_keys for tag in problem['tags'])
+                        or not isinstance(problem.get('judgeIds'), list)
+                        or not any(isinstance(judge, dict) and judge.get('ojId') == 'boj' for judge in problem['judgeIds'])):
+                    raise ApiError(502, 'INVALID_PROBLEM', 'BOJ 문제의 태그·연결 정보를 읽을 수 없어.')
+            data = {'version': 1, 'scope': 'boj', 'profile': profile, 'catalog': catalog,
+                    'problems': problems, 'updatedAt': self.clock(), 'revision': token}
+            self.store.save(data, token)
+            result = self.profile_response(data)
+            pending.set_result(result)
+            return result
+        except Exception as error:
+            if token:
+                self.store.release(token)
+            pending.set_exception(error)
+            raise
+        finally:
+            with self.lock:
+                self.refresh_pending.pop(key, None)
+
+    def collect_solved(self, handle):
+        problems, total = [], None
+        deadline = time.monotonic() + 480
+        for page in range(1, 2001):
+            if time.monotonic() >= deadline:
+                raise ApiError(503, 'REFRESH_TIMEOUT', '프로필 갱신 시간이 초과되었습니다. 이전 데이터는 유지되며 갱신 횟수는 차감되지 않습니다.')
+            data = checked_page(self.api.get('/problems', q=f'@{handle} in:boj', sort='level', direction='desc', page=page))
+            if data['page'] != page or total is not None and total != data['total']:
+                raise ApiError(409, 'DATA_CHANGED', '갱신 중 풀이 목록이 바뀌었습니다. 다시 조회해주세요.')
+            total = data['total']
+            unique_rated(data['problems'])
+            problems.extend(data['problems'])
+            if page * 50 >= total:
+                return problems
+        raise ApiError(422, 'SNAPSHOT_LIMIT', '조회 가능한 문제 수를 초과했습니다. 이전 데이터는 유지됩니다.')
 
     def _profile(self, handle):
         data = self.api.get("/users/" + quote(handle, safe=""))
@@ -87,117 +163,61 @@ class Service:
             raise ApiError(502, "INVALID_PROFILE", "프로필 응답에 필요한 정보가 없어.")
         return data
 
-    def weak_keys(self, profile, goal, difficulty, mode):
-        key = self.analysis_key(profile, goal, mode)
-        with self.lock:
-            cached = self.analysis_cache.get(key)
-        if not cached or time.monotonic() - cached[0] >= 900:
-            raise ApiError(409, "ANALYSIS_REQUIRED", "현재 설정으로 태그 분석을 먼저 실행해 줘. 서버 재시작·15분 경과 후에는 다시 분석해야 해.")
-        if all(group['category'] == 'insufficient' for group in cached[1]['groups']):
-            raise ApiError(422, 'ANALYSIS_INSUFFICIENT', '레이팅 대상 풀이가 없어 약점 태그를 판단할 수 없어.')
-        groups = sorted((g for g in cached[1]['groups'] if g['category'] == 'weak'), key=lambda g: -g['rating'])
-        return [tag for group in groups for tag in group['keys']]
-
-    @staticmethod
-    def analysis_key(profile, goal, mode):
-        return (4, RATING_MODEL, profile['id'], profile['handle'], mode, goal if mode == 'custom' else None)
-
-    def top_sets(self, query, limit, profile_id=None, deadline=None):
-        problems, total = [], None
-        for page in range(1, 17):
-            if deadline is not None and time.monotonic() >= deadline:
-                raise ApiError(503, 'ANALYSIS_TIMEOUT', '분석 대기 시간이 길어졌어. 조회한 페이지는 보관했으니 새로고침해서 이어서 분석해 줘.')
-            def load_page():
-                data = checked_page(self.api.get('/problems', q=query, sort='level', direction='desc', page=page))
-                if data.get('page') != page:
-                    raise ApiError(502, 'INCOMPLETE_PAGE', '요청한 문제 페이지와 응답이 일치하지 않아.')
-                unique_rated(data['problems'])
-                return data
-            data = self.pages.get((4, profile_id, query, page), load_page)
-            if data.get('page') != page or total is not None and total != data['total']:
-                self.pages.discard(lambda key: key[:3] == (4, profile_id, query))
-                raise ApiError(409, 'DATA_CHANGED', '분석 도중 풀이 목록이 바뀌었어. 다시 실행해 줘.')
-            total = data['total']
-            problems.extend(data['problems'])
-            best = unique_rated(problems)
-            if len(best) >= limit or page * 50 >= total:
-                return best[:limit]
-        raise ApiError(422, 'ANALYSIS_LIMIT', '소문제·중복이 많아 분석 조회 한도에 도달했어. 불완전한 점수는 표시하지 않아.')
+    def weak_keys(self, profile, goal, difficulty, mode, revision=None):
+        data = self.analyze_tags({'handle': profile['handle'], 'goal': goal, 'difficulty': str(difficulty), 'mode': mode,
+                                  **({'snapshotRevision': revision} if revision else {})})
+        groups = sorted((g for g in data['groups'] if g['category'] == 'weak'), key=lambda g: -g['rating'])
+        return [key for group in groups for key in group['keys']]
 
     def analyze_tags(self, params):
         handle, goal, difficulty, mode = settings_values(params)
-        profile = self.profile(handle)
-        canonical = handle_value(profile['handle'])
-        key = self.analysis_key(profile, goal, mode)
-        def response(result):
-            return {**result, 'settings': {'goal': goal, 'difficulty': difficulty, 'mode': mode}}
-        with self.lock:
-            cached = self.analysis_cache.get(key)
-            if cached and time.monotonic() - cached[0] < 900:
-                return response(cached[1])
-            if key in self.pending:
-                pending, owner = self.pending[key], False
-            else:
-                pending, owner = Future(), True
-                self.pending[key] = pending
-                self.analysis_cache.pop(key, None)
-        if not owner:
-            try:
-                return response(pending.result(timeout=540))
-            except FutureTimeout:
-                raise ApiError(503, 'ANALYSIS_BUSY', '같은 설정의 분석이 진행 중이야. 잠시 후 다시 시도해 줘.') from None
-        try:
-            deadline = time.monotonic() + 480
-            def load_catalog():
-                catalog = self.api.get('/tags').get('tags')
-                if not isinstance(catalog, list):
-                    raise ApiError(502, 'INVALID_TAGS', '태그 목록을 읽을 수 없어.')
-                return catalog
-            catalog = self.tags.get(4, load_catalog)
-            groups = canonical_groups(catalog, mode, goal)
-            official = {rating['key']: rating['rating'] for rating in profile.get('tagRatings', [])
-                        if isinstance(rating.get('rating'), int)}
-            for group in groups:
-                problems = []
-                group['officialRating'] = official.get(group['keys'][0]) if len(group['keys']) == 1 else None
-                for query in tag_queries(canonical, group['keys']):
-                    limit = 50 if len(unique_rated(problems)) >= BONUS_SATURATION_COUNT else BONUS_SATURATION_COUNT
-                    problems.extend(self.top_sets(query, limit, profile['id'], deadline))
-                group.update(legacy_tag_rating(problems))
-            result = {'version': 4, 'ratingModel': RATING_MODEL, 'profileId': profile['id'], 'handle': canonical,
-                      'settings': {'goal': goal, 'difficulty': difficulty, 'mode': mode},
-                      'createdAt': int(time.time() * 1000), 'groups': classify_groups(groups)}
-            with self.lock:
-                self.analysis_cache[key] = (time.monotonic(), result)
-                while len(self.analysis_cache) > 64:
-                    del self.analysis_cache[next(iter(self.analysis_cache))]
-            pending.set_result(result)
-            return response(result)
-        except Exception as exc:
-            pending.set_exception(exc)
-            raise
-        finally:
-            with self.lock:
-                self.pending.pop(key, None)
+        snapshot = self.analysis_snapshot(handle, params)
+        profile = snapshot['profile']
+        groups = canonical_groups(snapshot['catalog'], mode, goal)
+        rows = [(problem, {tag['key'] for tag in problem['tags']}) for problem in snapshot['problems']]
+        for group in groups:
+            selected = [problem for problem, keys in rows if keys.intersection(group['keys'])]
+            group.update(legacy_tag_rating(selected))
+        result = {'version': 4, 'ratingModel': RATING_MODEL, 'profileId': profile['id'], 'handle': profile['handle'],
+                  'settings': {'goal': goal, 'difficulty': difficulty, 'mode': mode},
+                  'snapshotAt': snapshot['updatedAt'], 'snapshotRevision': snapshot.get('revision'),
+                  'createdAt': int(snapshot['updatedAt'] * 1000),
+                  'groups': classify_groups(groups)}
+        return result
 
     def analyze_inner(self, params):
-        handle, goal, difficulty, mode = settings_values(params)
-        profile = self.profile(handle)
-        key = (4, RATING_MODEL, profile['id'], profile['handle'])
-        inner = self.inner_cache.get(key, lambda: inner_score(self.top_sets(f"@{profile['handle']} rated:true", 200, profile['id'])))
-        return {'version': 4, 'ratingModel': RATING_MODEL, 'profileId': profile['id'], 'handle': profile['handle'], 'inner': inner}
+        handle, _, _, _ = settings_values(params)
+        snapshot = self.analysis_snapshot(handle, params)
+        profile = snapshot['profile']
+        return {'version': 4, 'ratingModel': RATING_MODEL, 'profileId': profile['id'], 'handle': profile['handle'],
+                'snapshotAt': snapshot['updatedAt'], 'inner': inner_score(snapshot['problems'])}
 
     def analyze(self, params):
-        return {**self.analyze_tags(params), **{'inner': self.analyze_inner(params)['inner']}}
+        return {**self.analyze_tags(params), 'inner': self.analyze_inner(params)['inner']}
+
+    def analysis_snapshot(self, handle, params):
+        snapshot = self.snapshot(handle)
+        if params.get('snapshotRevision') and params['snapshotRevision'] != snapshot.get('revision'):
+            raise ApiError(409, 'SNAPSHOT_CHANGED', '다른 창에서 프로필이 갱신되었습니다. 화면을 다시 열어 저장된 데이터를 불러와주세요.')
+        if 'snapshotAt' in params:
+            try:
+                matches = float(params['snapshotAt']) == snapshot['updatedAt']
+            except (TypeError, ValueError):
+                matches = False
+            if not matches:
+                raise ApiError(409, 'SNAPSHOT_CHANGED', '다른 창에서 프로필이 갱신되었습니다. 화면을 다시 열어 저장된 데이터를 불러와주세요.')
+        return snapshot
 
     def recommend(self, params):
         handle, goal, difficulty, mode = settings_values(params)
         if params.get("weak", "false") not in {"true", "false"}:
             raise ApiError(400, "INVALID_SETTINGS", "추천 모드를 확인해 줘.")
-        profile = self.profile(handle)
+        snapshot = self.analysis_snapshot(handle, params)
+        profile = snapshot['profile']
+        revision = snapshot.get('revision')
         canonical = handle_value(profile["handle"])
         lo, hi = recommend_range(profile.get("tier"), goal, difficulty)
-        tags = self.weak_keys(profile, goal, difficulty, mode) if params.get("weak") == "true" else [None]
+        tags = self.weak_keys(profile, goal, difficulty, mode, revision) if params.get("weak") == "true" else [None]
         if not tags:
             return {"problem": None, "reason": "NO_WEAK_TAGS", "range": {"lo": lo, "hi": hi}}
         prefix = f"*{lo}..{hi} !@{canonical} %ko s#100.. solvablein:boj"
@@ -236,9 +256,11 @@ class Service:
                     raise ApiError(502, 'INVALID_PROBLEM', '요청한 소문제와 상세 응답이 일치하지 않아.')
                 for link in detail.get("ojLinks", []):
                     if link.get("ojId") == "boj" and re.fullmatch(r"https://(?:www\.)?acmicpc\.net/problem/[0-9]+", link.get("url", "")):
+                        self.analysis_snapshot(handle, {'snapshotRevision': revision} if revision else params)
                         return {"problem": {"problemId": problem_id, "subId": sub,
                                 "title": problem_title(detail), "level": problem["level"],
                                 "bojProblemId": link.get("nativeProblemId", ""), "url": link["url"], "tag": None},
                                 "profileId": profile["id"], "handle": canonical, "range": {"lo": lo, "hi": hi}}
+        self.analysis_snapshot(handle, {'snapshotRevision': revision} if revision else params)
         return {"problem": None, "reason": "NO_WEAK_RESULTS" if params.get('weak') == 'true' else "NO_RESULTS",
                 "range": {"lo": lo, "hi": hi}}
