@@ -8,10 +8,10 @@ function colored(text, color, className) {
     return element;
 }
 
-export function renderRange(target, range) {
+export function renderRange(target, range, popup = false) {
     if (!range) { target.textContent = '티어가 비공개여서 추천 범위를 계산할 수 없습니다.'; return; }
     const lo = calculateTierInfo(range.lo), hi = calculateTierInfo(range.hi);
-    target.replaceChildren(colored(lo.name, lo.color), textElement('span', ' ~ ', 'range-tilde'), colored(hi.name, hi.color));
+    target.replaceChildren(colored(lo.name, lo.color), textElement('span', popup ? '~' : ' ~ ', popup ? 'range-tilde' : ''), colored(hi.name, hi.color));
 }
 
 export function renderProfileCard(target, profile, settings, selectedGoal) {
@@ -36,7 +36,7 @@ export function renderProfileCard(target, profile, settings, selectedGoal) {
         const rangeLabel = textElement('div', '추천 난이도', 'goal-label');
         rangeLabel.style.marginTop = '6px';
         const range = textElement('div', '', 'tier-range');
-        renderRange(range, calculateRecommendTier(profile.tier, settings.goal, settings.difficulty));
+        renderRange(range, calculateRecommendTier(profile.tier, settings.goal, settings.difficulty), true);
         goal.append(textElement('div', '현재 목표', 'goal-label'),
             textElement('div', { beginner: '코딩 입문 🐣', job: '취업 준비 💼', contest: '대회 준비 🏆' }[settings.goal], 'goal-value'), rangeLabel, range);
         layout.append(goal);
@@ -55,8 +55,7 @@ export function problemLink(problem) {
 }
 
 export function tagCard(group, label, mode) {
-    const official = mode === 'default' && Number.isFinite(group.officialRating);
-    const rating = official ? group.officialRating : group.rating;
+    const rating = group.rating;
     const valid = Number.isInteger(rating) && rating >= 0;
     const value = valid ? rating : '—';
     const tier = calculateTierInfo(valid ? calculateRatingToTier(rating) : 0);
@@ -66,18 +65,18 @@ export function tagCard(group, label, mode) {
     Object.assign(row.style, { display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', marginTop: '5px' });
     const badge = document.createElement('img');
     badge.src = tier.badgeUrl;
-    badge.alt = official ? tier.name : valid ? `맞춤 태그 레이팅 ${tier.name}` : '레이팅 데이터 없음';
+    badge.alt = tier.name;
     Object.assign(badge.style, { height: '20px', transform: 'translateY(1px)' });
     const score = colored(value, tier.color, 'tag-tier');
     Object.assign(score.style, { display: 'inline-block', lineHeight: '1' });
     row.append(badge, score);
     const tooltip = textElement('div', '', 'tag-tooltip');
     const tags = textElement('span', '', 'tooltip-tags');
-    for (const key of group.keys) tags.append(textElement('span', '#' + (TAG_LABELS[key] || key), 'tag-badge'));
-    const solved = group.ratingCountCapped ? '597개 이상 (개수 보너스 200)' : `${group.ratingCount}개`;
-    const description = official ? '공식 태그 레이팅' : !valid ? '레이팅 데이터가 없습니다. 로컬 API 서버를 재시작하고 다시 분석해주세요.' :
-        `기존 맞춤 레이팅: 2 × 상위 50세트 난이도합 + round(200 × (1 − 0.99^해결 세트 수)) · 해결 ${solved} · 공식 레이팅 아님`;
-    tooltip.append(tags, textElement('span', description));
+    group.keys.forEach((key, index) => {
+        if (index) tags.append(document.createElement('br'));
+        tags.append(textElement('span', '#' + (TAG_LABELS[key] || key), 'tag-badge'));
+    });
+    tooltip.append(tags);
     card.append(row, tooltip);
     return card;
 }
@@ -90,13 +89,11 @@ export function renderInner(comment, score, inner) {
         return;
     }
     score.textContent = inner.score;
-    score.title = '고유 문제 세트 200개의 난이도 균형(%) · 공식 레이팅이나 실력 점수 아님';
     const words = inner.score >= 95 ? ['매우 균형', '완벽하게 다져진'] : inner.score >= 90 ? ['좋은 균형', '잘 다져진'] :
         inner.score >= 85 ? ['적당한 균형', '무난하게 다져진'] : inner.score >= 80 ? ['조금 불균형', '살짝 부족한'] : ['아주 불균형', '매우 부족한'];
     const connector = inner.score >= 95 ? '잡혀 있어요! 내실이 ' : inner.score >= 85 ? '을 이루고 있어요. 내실이 ' : '해요. 내실이 ';
     comment.replaceChildren(textElement('span', '상위 200문제가 '), textElement('b', words[0]),
         textElement('span', connector), textElement('b', words[1]), textElement('span', ' 상태입니다.'));
-    comment.title = '레이팅 대상 고유 세트의 자체 균형 지표입니다. 실제 실력을 보장하지 않습니다.';
     if (inner.score < 95 && inner.range) {
         const range = textElement('span', '');
         renderRange(range, inner.range);

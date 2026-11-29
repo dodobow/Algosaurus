@@ -1,8 +1,7 @@
 {
     "manifest_version" : 3,
     "name" : "Algosaurus (알고사우루스)",
-    "version" : "1.0.0",
-    "minimum_chrome_version": "120",
+    "version" : "0.9.0",
     "description" : "Solved.ac 데이터를 기반으로 PS 학습을 도와주는 확장 프로그램",
     "action" : {
         "default_popup" : "popup/popup.html",

@@ -3,7 +3,7 @@ import math
 from .api import ApiError
 
 
-RATING_MODEL = 'legacy-tag-v1'
+RATING_MODEL = 'original-product-v1'
 BONUS_SATURATION_COUNT = 597
 
 
@@ -107,7 +107,7 @@ def unique_rated(problems):
 def classify_groups(groups):
     average = sum(group['rating'] for group in groups) / len(groups) if groups else 0
     for group in groups:
-        group['category'] = 'insufficient' if average == 0 else (
+        group['category'] = 'normal' if average == 0 else (
             'weak' if group['rating'] < average * 0.9 else 'strong' if group['rating'] > average * 1.1 else 'normal')
     return groups
 
@@ -119,6 +119,6 @@ def inner_score(problems):
     first, second, third, fourth = (sum(levels[i:i + 50]) for i in range(0, 200, 50))
     if first + second <= 0 or second <= 0:
         return {'status': 'insufficient', 'score': None, 'count': len(levels)}
-    score = ((third + fourth) / (first + second) + (third + fourth) / (2 * second)) * 50
-    return {'status': 'ok', 'score': round(score, 2), 'count': 200,
+    score = ((third + fourth) / (first + second) + ((third + fourth) / 100) / (second / 50)) * 5000
+    return {'status': 'ok', 'score': math.floor(score + 0.5) / 100, 'count': 200,
             'range': {'lo': levels[-1], 'hi': levels[50]}}

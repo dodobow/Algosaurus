@@ -6,6 +6,7 @@ import { calculateTierInfo, calculateRecommendTier } from '../utils.js';
 
 const loading = new LatestRequest();
 const analysis = new LatestRequest();
+const innerAnalysis = new LatestRequest();
 let profile = null;
 let currentSettings;
 let selectedGoal = false;
@@ -48,8 +49,7 @@ function renderAnalysis(result) {
     for (const category of ['strong', 'normal', 'weak']) $(`grid-${category}`).replaceChildren();
     const labels = GROUP_LABELS[result.settings.mode === 'custom' ? result.settings.goal : 'default'];
     const groups = result.groups.map((group, index) => ({ ...group, label: labels[index] || group.name }));
-    const insufficient = groups.every(group => group.category === 'insufficient');
-    if (!insufficient) {
+    {
         const displayValue = group => group.rating;
         for (const group of [...groups].sort((a, b) => displayValue(b) - displayValue(a))) {
             const category = ['strong', 'weak'].includes(group.category) ? group.category : 'normal';
@@ -60,19 +60,14 @@ function renderAnalysis(result) {
     const strong = groups.filter(group => group.category === 'strong').map(group => group.label);
     const comment = $('analysis-comment');
     comment.replaceChildren();
-    if (insufficient) comment.textContent = '레이팅 대상 풀이가 없어 강점과 약점을 판단할 수 없습니다.';
-    else if (weak.length && strong.length) comment.append(textElement('span', '🔥 '), textElement('b', weak.join(', ')),
+    if (weak.length && strong.length) comment.append(textElement('span', '🔥 '), textElement('b', weak.join(', ')),
         textElement('span', ' 보완이 필요하지만,'), document.createElement('br'), textElement('span', '💪 '),
         textElement('b', strong.join(', ')), textElement('span', ' 분야는 훌륭해요!'));
     else if (weak.length) comment.append(textElement('span', '🔥 '), textElement('b', weak.join(', ')), textElement('span', ' 보완이 필요해요!'));
     else if (strong.length) comment.append(textElement('span', '💪 '), textElement('b', strong.join(', ')), textElement('span', ' 분야에서 강점을 보이고 있어요!'));
     else comment.textContent = '⚖️ 모든 태그가 놀라울 정도로 균형 잡혀 있어요!';
-    comment.title = '강점·약점은 표시한 태그 레이팅의 그룹 평균 대비 ±10%로 분류합니다. 태그군 중첩의 영향을 받는 자체 지표입니다.';
     $('loading-spinner').style.display = 'none';
     $('analysis-result').style.display = 'block';
-    renderInner($('inner-comment'), $('inner-rating-text'), result.inner);
-    $('inner-loading').style.display = 'none';
-    $('inner-result').style.display = 'block';
 }
 
 async function analyze() {
@@ -82,7 +77,7 @@ async function analyze() {
     analysisContext = analysisContextKey(settings);
     const account = profile;
     try {
-        const result = await api.analyze(settings, request);
+        const result = await api.tags(settings, request);
         const latest = await readSettings();
         if (!request.current() || profile !== account || analysisContextKey(settings) !== analysisContextKey(latest)) return;
         if (result.profileId !== account.id || result.handle !== settings.handle) throw new Error('계정 정보가 변경되었습니다. 프로필을 다시 조회해주세요.');
@@ -90,12 +85,29 @@ async function analyze() {
     } catch (error) {
         if (request.current() && error.name !== 'AbortError') {
             showError($('loading-spinner'), error);
-            showError($('inner-loading'), error);
         }
     }
 }
 
+async function analyzeInner() {
+    if (!profile) return;
+    const request = innerAnalysis.start();
+    const account = profile;
+    spinner($('inner-loading'), '내 진짜 실력을 파헤치는 중...');
+    $('inner-result').style.display = 'none';
+    try {
+        const result = await api.inner({ ...currentSettings }, request);
+        if (!request.current() || profile !== account) return;
+        renderInner($('inner-comment'), $('inner-rating-text'), result.inner);
+        $('inner-loading').style.display = 'none';
+        $('inner-result').style.display = 'block';
+    } catch (error) {
+        if (request.current() && error.name !== 'AbortError') showError($('inner-loading'), error);
+    }
+}
+
 async function reload() {
+    analysis.cancel(); innerAnalysis.cancel();
     const request = loading.start();
     const raw = await chrome.storage.local.get(null);
     if (!request.current()) return;
@@ -107,15 +119,13 @@ async function reload() {
     selectedGoal = ['beginner', 'job', 'contest'].includes(raw[`goal_${currentSettings.handle}`]);
     if (profile?.handle !== currentSettings.handle) profile = null;
     renderSettings();
-    if (!currentSettings.handle || raw.accountVersion !== 4) {
-        resetAnalysis();
-        $('dashboard-title').textContent = '팝업에서 solved.ac 계정을 먼저 연동해주세요.';
-        $('loading-spinner').textContent = 'solved.ac 핸들은 BOJ 핸들과 다를 수 있습니다.';
-        $('inner-loading').style.display = 'none';
+    if (!currentSettings.handle) {
+        alert('우선 solved.ac 계정을 연동해주세요.');
+        window.close();
         return;
     }
     try {
-        const data = profile || await api.profile(currentSettings.handle, request);
+        const data = raw.savedProfile?.handle === currentSettings.handle ? raw.savedProfile : await api.profile(currentSettings.handle, request);
         if (!request.current()) return;
         profile = data;
         const handle = textElement('span', data.handle);
@@ -123,10 +133,8 @@ async function reload() {
         $('dashboard-title').replaceChildren(textElement('span', '✈️ '), handle, textElement('span', ' 님의 목표는 무엇인가요?'));
         $('dashboard-title').title = profileText(data);
         renderSettings();
-        if (analysisContext !== context) {
-            analysisContext = context;
-            analysisTimer = setTimeout(analyze, 300);
-        }
+        analysisContext = context;
+        analyze(); analyzeInner();
     } catch (error) {
         if (request.current() && error.name !== 'AbortError') {
             showError($('dashboard-title'), error);
@@ -147,8 +155,20 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (currentSettings?.handle) await saveSettings(currentSettings.handle, { mode: currentSettings.mode === 'custom' ? 'default' : 'custom' });
     });
     chrome.storage.onChanged.addListener((changes, area) => {
-        if (area === 'local' && (changes.solvedId || changes.accountVersion || Object.keys(changes).some(key => ['goal_', 'diff_', 'mode_'].some(prefix => key === prefix + currentSettings?.handle)))) return reload();
+        if (area !== 'local') return;
+        if (changes.solvedId || changes.savedProfile) return reload();
+        if (Object.keys(changes).some(key => ['goal_', 'diff_', 'mode_'].some(prefix => key === prefix + currentSettings?.handle))) {
+            return readSettings().then(settings => {
+                currentSettings = settings;
+                selectedGoal = Boolean(settings.goal);
+                renderSettings();
+                if (changes['goal_' + settings.handle] || changes['mode_' + settings.handle]) {
+                    analysis.cancel(); $('analysis-result').style.display = 'none';
+                    spinner($('loading-spinner'), '데이터 분석 중...');
+                    analyze();
+                }
+            });
+        }
     });
-    $('refresh-inner-btn').addEventListener('click', () => { resetAnalysis(); return analyze(); });
     await reload();
 });

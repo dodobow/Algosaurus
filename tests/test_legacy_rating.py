@@ -55,11 +55,11 @@ console.log(JSON.stringify(counts.map(n => 2 * Math.min(n, 50) * 15 + Math.round
         self.assertEqual(sum(path == '/problems' and '#dp' in params['q'] for path, params in api.calls), 12)
         self.assertEqual(legacy_tag_rating(api.solved[:596])['rating'], 1199)
 
-    def test_official_basic_rating_is_preserved_and_classification_uses_displayed_rating(self):
+    def test_basic_rating_uses_original_formula_and_classification_uses_displayed_rating(self):
         service = Service(FixtureApi())
         result = service.analyze({'handle': 'solved_name'})
         dp = next(group for group in result['groups'] if group['keys'] == ['dp'])
-        self.assertEqual(dp['rating'], 900)
+        self.assertEqual(dp['rating'], 1087)
         groups = classify_groups([{'rating': 1200, 'score': 500}, {'rating': 800, 'score': 800}])
         self.assertEqual([group['category'] for group in groups], ['strong', 'weak'])
         self.assertIn(RATING_MODEL, service.analysis_key(result | {'id': 17}, 'contest', 'default'))
@@ -72,6 +72,20 @@ console.log(JSON.stringify(counts.map(n => 2 * Math.min(n, 50) * 15 + Math.round
         self.assertEqual(ctx.exception.code, 'ANALYSIS_TIMEOUT')
         self.assertFalse(api.calls)
 
+    def test_inner_rounding_matches_original_javascript_at_a_half_boundary(self):
+        from server.analysis import inner_score
+        rows = []
+        for total in [936, 600, 495, 241]:
+            base, extra = divmod(total, 50)
+            levels = [base + 1] * extra + [base] * (50 - extra)
+            start = len(rows)
+            rows.extend(problem(start + i, '', level) for i, level in enumerate(levels))
+        self.assertEqual(inner_score(rows)['score'], 54.63)
+
+    def test_custom_mode_without_a_goal_uses_the_original_eight_tags(self):
+        result = Service(FixtureApi()).analyze_tags({'handle': 'solved_name', 'mode': 'custom'})
+        self.assertEqual(len(result['groups']), 8)
+
     def test_weak_recommendation_prioritizes_rating_instead_of_raw_difficulty_sum(self):
         api = FixtureApi()
         service = Service(api)
@@ -80,4 +94,4 @@ console.log(JSON.stringify(counts.map(n => 2 * Math.min(n, 50) * 15 + Math.round
             {'keys': ['dp'], 'category': 'weak', 'score': 400, 'rating': 1000},
             {'keys': ['impl'], 'category': 'weak', 'score': 450, 'rating': 950},
         ]})
-        self.assertEqual(service.weak_keys(api.user, 'contest', 0, 'custom'), ['impl', 'dp'])
+        self.assertEqual(service.weak_keys(api.user, 'contest', 0, 'custom'), ['dp', 'impl'])

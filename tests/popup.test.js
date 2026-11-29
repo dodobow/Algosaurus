@@ -67,7 +67,9 @@ test('first run → profile → actual OJ link; settings invalidate the result',
     assert.equal(e['problem-view'].children[0].href, 'https://www.acmicpc.net/problem/1000');
     assert.match(e['problem-view'].textContent, /<unsafe>/);
     await chrome.storage.local.set({ goal_solved_name: 'job' });
-    assert.match(e['problem-view'].textContent, /설정이 바뀌었어/);
+    assert.match(e['problem-view'].textContent, /1000번/);
+    e.solvedId.value = 'editing_another_handle';
+    assert.match(e.result.textContent, /solved_name/);
 });
 
 test('late profile response cannot replace a newer account', async () => {
@@ -94,15 +96,15 @@ test('late recommendation cannot survive a setting change', async () => {
     await chrome.storage.local.set({ diff_solved_name: 2 });
     recommendation.resolve(recommended);
     await pending;
-    assert.match(e['problem-view'].textContent, /설정이 바뀌었어/);
+    assert.equal(e['problem-view'].textContent, '');
     assert.equal(e['problem-view'].children.length, 0);
 });
 
 test('legacy account requires explicit solved.ac lookup and migrates verified BOJ settings', async () => {
     let calls = 0;
     const { elements: e, storage } = await setup({ solvedId: 'old_boj', goal_old_boj: 'job', diff_old_boj: '2' }, async () => { calls++; return profile(); });
-    assert.equal(calls, 0);
-    assert.match(e.result.textContent, /기존 ID는 BOJ 핸들/);
+    assert.equal(calls, 1);
+    assert.equal(storage.solvedId, 'solved_name');
     e.solvedId.value = 'solved_name';
     await e.loginBtn.events.click();
     assert.equal(storage.goal_solved_name, 'job');

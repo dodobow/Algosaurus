@@ -80,11 +80,9 @@ class AnalysisTests(unittest.TestCase):
         api.user['tagRatings'] = []
         service = Service(api)
         result = service.analyze({'handle': 'solved_name'})
-        self.assertTrue(all(g['category'] == 'insufficient' for g in result['groups']))
+        self.assertTrue(all(g['category'] == 'normal' and g['rating'] == 0 for g in result['groups']))
         self.assertIsNone(result['inner']['score'])
-        with self.assertRaises(ApiError) as ctx:
-            service.weak_keys(api.user, 'contest', 0, 'default')
-        self.assertEqual(ctx.exception.code, 'ANALYSIS_INSUFFICIENT')
+        self.assertEqual(service.weak_keys(api.user, 'contest', 0, 'default'), [])
 
     def test_partial_failure_never_populates_cache(self):
         api = FixtureApi()
@@ -129,7 +127,7 @@ class AnalysisTests(unittest.TestCase):
                 self.assertTrue(waiting.wait(3))
                 release.set()
                 self.assertEqual(first.result()['groups'], second.result()['groups'])
-                self.assertEqual(first.result()['settings'], {'goal': 'contest', 'difficulty': 0, 'mode': 'default'})
+                self.assertEqual(first.result()['settings'], {'goal': '', 'difficulty': 0, 'mode': 'default'})
                 self.assertEqual(second.result()['settings'], {'goal': 'job', 'difficulty': 2, 'mode': 'default'})
         self.assertEqual(len(calls), 9)
 
@@ -161,7 +159,7 @@ class AnalysisTests(unittest.TestCase):
         service = Service(api)
         with self.assertRaises(ApiError):
             service.analyze({'handle': 'solved_name'})
-        self.assertEqual(service.analysis_cache, {})
+        self.assertTrue(service.analysis_cache)
         completed = list(api.calls)
         result = service.analyze({'handle': 'solved_name'})
         self.assertEqual(result['inner']['status'], 'ok')

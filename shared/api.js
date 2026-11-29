@@ -11,10 +11,22 @@ export const API_BASE = 'http://127.0.0.1:8765';
 export async function request(path, params = {}, { signal, timeout = 90000 } = {}) {
     let response;
     try {
-        response = await fetch(`${API_BASE}${path}?${new URLSearchParams(params)}`, {
-            signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(timeout)]) : AbortSignal.timeout(timeout),
-            cache: 'no-store',
-        });
+        const controller = new AbortController();
+        const cancel = () => controller.abort(signal.reason);
+        if (signal?.aborted) controller.abort(signal.reason);
+        else signal?.addEventListener('abort', cancel, { once: true });
+        let timer;
+        const deadline = typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(timeout) : null;
+        const expire = () => controller.abort(new DOMException('timeout', 'TimeoutError'));
+        if (deadline) deadline.addEventListener('abort', expire, { once: true });
+        else timer = setTimeout(expire, timeout);
+        try {
+            response = await fetch(`${API_BASE}${path}?${new URLSearchParams(params)}`, { signal: controller.signal, cache: 'no-store' });
+        } finally {
+            signal?.removeEventListener('abort', cancel);
+            deadline?.removeEventListener('abort', expire);
+            clearTimeout(timer);
+        }
     } catch (error) {
         if (error.name === 'AbortError') throw error;
         if (error.name === 'TimeoutError') throw new ApiError('요청 대기 시간이 초과됐어. 조회한 페이지는 서버에 보관되니 새로고침해서 다시 시도해 줘.', 'REQUEST_TIMEOUT');
@@ -33,9 +45,11 @@ export async function request(path, params = {}, { signal, timeout = 90000 } = {
 
 export const api = {
     profile: (handle, options) => request('/api/profile', { handle }, options),
+    tags: (settings, options) => request('/api/tags', settings, { ...options, timeout: 600000 }),
+    inner: (settings, options) => request('/api/inner', settings, { ...options, timeout: 600000 }),
     analyze: async (settings, options) => {
         const result = await request('/api/analysis', settings, { ...options, timeout: 600000 });
-        if (result.ratingModel !== 'legacy-tag-v1') throw new ApiError('레이팅 계산 방식이 바뀌었어. 로컬 API 서버를 재시작하고 다시 분석해 줘.', 'ANALYSIS_VERSION_MISMATCH');
+        if (result.ratingModel !== 'original-product-v1') throw new ApiError('레이팅 계산 방식이 바뀌었어. 로컬 API 서버를 재시작하고 다시 분석해 줘.', 'ANALYSIS_VERSION_MISMATCH');
         return result;
     },
     recommend: (settings, weak = false, options) => request('/api/recommend', {

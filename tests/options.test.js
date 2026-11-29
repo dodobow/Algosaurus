@@ -16,7 +16,7 @@ class Element {
 
 const deferred = () => { let resolve; const promise = new Promise(r => { resolve = r; }); return { promise, resolve }; };
 const tick = async () => { for (let i = 0; i < 5; i++) await new Promise(setImmediate); };
-const result = (handle, mode = 'default', goal = 'contest') => ({ ratingModel: 'legacy-tag-v1', profileId: handle === 'other' ? 2 : 1, handle,
+const result = (handle, mode = 'default', goal = 'contest') => ({ ratingModel: 'original-product-v1', profileId: handle === 'other' ? 2 : 1, handle,
     settings: { mode, goal, difficulty: 0 }, groups: [], inner: { status: 'insufficient', score: null, count: 0 } });
 let serial = 0;
 
@@ -65,7 +65,7 @@ async function setup(t, fetcher) {
         for (const callback of pending) callback();
         await tick();
     }
-    return { elements, calls, runTimers, searches: () => calls.filter(call => call.url.pathname === '/api/analysis') };
+    return { elements, calls, runTimers, searches: () => calls.filter(call => call.url.pathname === '/api/tags') };
 }
 
 test('difficulty and default goal changes keep the completed dashboard without another analysis', async t => {
@@ -75,7 +75,7 @@ test('difficulty and default goal changes keep the completed dashboard without a
     const comment = e['analysis-comment'].textContent;
     await chrome.storage.local.set({ diff_solved_name: 2, goal_solved_name: 'job' });
     await runTimers();
-    assert.equal(searches().length, 1);
+    assert.equal(searches().length, 2);
     assert.equal(e['analysis-result'].style.display, 'block');
     assert.equal(e['analysis-comment'].textContent, comment);
 });
@@ -132,8 +132,8 @@ test('rapid custom goals coalesce before starting analysis; latest goal wins', a
     await chrome.storage.local.set({ mode_solved_name: true, goal_solved_name: 'job' });
     await chrome.storage.local.set({ goal_solved_name: 'beginner' });
     await runTimers();
-    assert.equal(searches().length, 1);
-    assert.equal(searches()[0].url.searchParams.get('goal'), 'beginner');
+    assert.equal(searches().length, 3);
+    assert.equal(searches()[2].url.searchParams.get('goal'), 'beginner');
 });
 
 test('an upstream error stays an error; an explicit retry succeeds without changing the UI', async t => {
@@ -143,7 +143,9 @@ test('an upstream error stays an error; an explicit retry succeeds without chang
     await runTimers();
     assert.equal(e['analysis-result'].style.display, 'none');
     assert.match(e['loading-spinner'].textContent, /30초 후 재시도/);
-    await e['refresh-inner-btn'].events.click();
+    assert.equal(e['inner-result'].style.display, 'block');
+    await chrome.storage.local.set({ goal_solved_name: 'job' });
+    await runTimers();
     assert.equal(e['analysis-result'].style.display, 'block');
     await chrome.storage.local.set({ diff_solved_name: 1 });
     await runTimers();

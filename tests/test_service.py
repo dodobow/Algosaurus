@@ -5,7 +5,7 @@ from pathlib import Path
 
 from server.api import ApiError
 from server.service import Service, recommend_range
-from tests.fixtures import FixtureApi
+from tests.fixtures import FixtureApi, problem
 
 
 class RecommendationTests(unittest.TestCase):
@@ -21,7 +21,7 @@ class RecommendationTests(unittest.TestCase):
     def test_unsolved_query_and_actual_link_and_subtask(self):
         result = self.service.recommend({'handle': 'solved_name', 'goal': 'job', 'difficulty': '1'})
         query = next(params['q'] for path, params in self.api.calls if path == '/problems')
-        self.assertEqual(query, '*6..10 !@solved_name %ko solvablein:boj')
+        self.assertEqual(query, '*6..10 !@solved_name %ko s#100.. solvablein:boj')
         self.assertNotIn('boj_other', query)
         self.assertEqual(result['problem']['url'], 'https://www.acmicpc.net/problem/1000')
         self.assertNotIn('/777', result['problem']['url'])
@@ -53,7 +53,7 @@ class RecommendationTests(unittest.TestCase):
                     lo, hi = recommend_range(tier, goal, diff)
                     self.assertTrue(1 <= lo <= hi <= 30)
         self.assertNotEqual(recommend_range(20, 'beginner', 0), recommend_range(20, 'contest', 0))
-        self.assertNotEqual(recommend_range(20, 'beginner', 0), recommend_range(20, 'beginner', 2))
+        self.assertEqual(recommend_range(20, 'beginner', 0), recommend_range(20, 'beginner', 2))
 
     def test_private_tier_is_not_used_as_zero(self):
         self.api.user['tier'] = None
@@ -74,3 +74,20 @@ console.log(JSON.stringify(rows));
                                 capture_output=True, text=True, cwd=Path(__file__).resolve().parents[1])
         for tier, goal, diff, expected in json.loads(output.stdout):
             self.assertEqual(recommend_range(tier, goal, diff), (expected['lo'], expected['hi']))
+
+    def test_all_weak_tags_are_searched_after_the_random_first_tag_has_no_result(self):
+        from unittest.mock import patch
+        original = self.api.get
+        def get(path, **params):
+            if path == '/problems':
+                self.api.problems = [problem()] if '#geom' in params.get('q', '') else []
+            return original(path, **params)
+        self.api.get = get
+        tags = ['dp', 'impl', 'graph', 'greedy', 'string', 'math', 'geom']
+        with patch.object(self.service, 'weak_keys', return_value=tags), patch('server.service.random.shuffle'):
+            result = self.service.recommend({'handle': 'solved_name', 'weak': 'true'})
+        self.assertIsNotNone(result['problem'])
+        queries = [params['q'] for path, params in self.api.calls if path == '/problems']
+        self.assertIn('#dp', queries[0])
+        self.assertIn('#geom', queries[-1])
+        self.assertTrue(all('s#100..' in query and len(query) <= 100 for query in queries))

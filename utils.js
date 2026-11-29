@@ -25,12 +25,10 @@ export function calculateRatingToTier(rating) {
 
 export function calculateRecommendTier(tier, goal, difficulty = 0) {
     if (!Number.isInteger(tier) || tier < 0 || tier > 31) return null;
-    const offset = Number.isInteger(difficulty) ? Math.max(-2, Math.min(2, difficulty)) : 0;
-    let lo = Math.max(1, Math.floor(tier / 2));
+    const offset = Number.parseInt(difficulty, 10) || 0;
+    let lo = Math.max(1, Math.floor(tier / 2) + offset);
     let hi = lo + Math.floor(tier / 5) + 2;
     if (goal === 'beginner') { lo = 1; hi = Math.min(hi, 10); }
     if (goal === 'job') { lo = Math.min(lo, 8); hi = Math.min(hi, 15); }
-    lo = Math.max(1, Math.min(30, lo + offset));
-    hi = Math.max(lo, Math.min(30, hi + offset));
     return { lo, hi };
 }
