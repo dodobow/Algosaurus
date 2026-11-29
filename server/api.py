@@ -34,14 +34,15 @@ class SolvedApi:
         self.clock = clock
         self.sleep = sleep
         self.lock = threading.Lock()
-        self.tokens = 60.0
+        self.capacity = 600.0
+        self.tokens = self.capacity
         self.updated = clock()
         self.blocked_until = 0
         self.slots = threading.BoundedSemaphore(3)
 
     def get(self, path, **params):
         if not self.client_id or not self.client_secret:
-            raise ApiError(503, "APP_NOT_CONFIGURED", "서버의 SOLVED_CLIENT_ID와 SOLVED_CLIENT_SECRET을 설정해 줘.")
+            raise ApiError(503, "APP_NOT_CONFIGURED", "서버의 API 인증 설정을 확인해 줘.")
         if not self.slots.acquire(blocking=False):
             raise ApiError(429, "SERVER_BUSY", "처리 중인 요청이 많아. 잠시 후 다시 시도해 줘.", 2)
         try:
@@ -58,6 +59,16 @@ class SolvedApi:
             try:
                 with self.transport(request, timeout=20) as response:
                     data = json.load(response)
+                    headers = getattr(response, 'headers', {})
+                    try:
+                        limit = float(headers.get('X-RateLimit-Limit', self.capacity))
+                        remaining = float(headers.get('X-RateLimit-Remaining', self.tokens))
+                        if math.isfinite(limit) and math.isfinite(remaining) and limit > 0 and remaining >= 0:
+                            with self.lock:
+                                self.capacity = min(600.0, limit)
+                                self.tokens = min(self.tokens, remaining, self.capacity)
+                    except (ValueError, TypeError):
+                        pass
             except HTTPError as exc:
                 retry = None
                 if exc.code == 429:
@@ -91,12 +102,12 @@ class SolvedApi:
         while True:
             with self.lock:
                 now = self.clock()
-                self.tokens = min(60, self.tokens + max(0, now - self.updated))
+                self.tokens = min(self.capacity, self.tokens + max(0, now - self.updated) * 2)
                 self.updated = now
                 if self.blocked_until > now:
                     raise ApiError(429, "UPSTREAM_COOLDOWN", "solved.ac 호출 제한의 대기 시간이 남아 있어.",
                                    math.ceil(self.blocked_until - now))
-                wait = cost - self.tokens
+                wait = (cost - self.tokens) / 2
                 if wait <= 0:
                     self.tokens -= cost
                     return

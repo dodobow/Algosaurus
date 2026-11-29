@@ -127,7 +127,7 @@ test('mode and account changes invalidate late analysis responses', async t => {
     assert.match(e['dashboard-title'].textContent, /other/);
 });
 
-test('rapid custom goals coalesce before starting analysis; latest goal wins', async t => {
+test('rapid custom goals preserve immediate analysis requests; latest goal wins', async t => {
     const { runTimers, searches } = await setup(t, async url => result('solved_name', url.searchParams.get('mode'), url.searchParams.get('goal')));
     await chrome.storage.local.set({ mode_solved_name: true, goal_solved_name: 'job' });
     await chrome.storage.local.set({ goal_solved_name: 'beginner' });

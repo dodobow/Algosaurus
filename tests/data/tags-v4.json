@@ -1,7 +1,20 @@
 {
-  "source": "https://solved.ac/api/v4/tags",
-  "capturedAt": "2026-11-25",
   "tags": [
+    {
+      "id": 37,
+      "key": "01_bfs",
+      "isMeta": false,
+      "parents": [
+        "dijkstra"
+      ],
+      "names": {
+        "ko": "0-1 너비 우선 탐색",
+        "en": "0-1 bfs",
+        "ja": "0-1幅優先探索"
+      },
+      "aliases": [],
+      "rated": false
+    },
     {
       "id": 96,
       "key": "2sat",
@@ -22,6 +35,21 @@
       "rated": false
     },
     {
+      "id": 180,
+      "key": "3d_geom",
+      "isMeta": false,
+      "parents": [
+        "geom"
+      ],
+      "names": {
+        "ko": "3차원 기하학",
+        "en": "3d geometry",
+        "ja": "3次元幾何学"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
       "id": 12,
       "key": "adhoc",
       "isMeta": false,
@@ -33,6 +61,55 @@
       },
       "aliases": [],
       "rated": true
+    },
+    {
+      "id": 129,
+      "key": "aho_corasick",
+      "isMeta": false,
+      "parents": [
+        "trie"
+      ],
+      "names": {
+        "ko": "아호-코라식",
+        "en": "aho-corasick",
+        "ja": "アホコラシック"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 103,
+      "key": "aliens",
+      "isMeta": false,
+      "parents": [
+        "binary_search"
+      ],
+      "names": {
+        "ko": "Aliens 트릭",
+        "en": "aliens trick",
+        "ja": "Aliens法"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 65,
+      "key": "angle_sort",
+      "isMeta": false,
+      "parents": [
+        "geom",
+        "sort"
+      ],
+      "names": {
+        "ko": "각도 정렬",
+        "en": "sort by angles",
+        "ja": "角度ソート"
+      },
+      "aliases": [
+        "angle sort",
+        "角度ソーティング"
+      ],
+      "rated": false
     },
     {
       "id": 14,
@@ -49,6 +126,44 @@
       "aliases": [
         "산수",
         "四則演算"
+      ],
+      "rated": false
+    },
+    {
+      "id": 139,
+      "key": "articulation",
+      "isMeta": false,
+      "parents": [
+        "graph"
+      ],
+      "names": {
+        "ko": "단절점과 단절선",
+        "en": "articulation points and bridges",
+        "ja": "関節点と橋"
+      },
+      "aliases": [
+        "브리지",
+        "브릿지"
+      ],
+      "rated": false
+    },
+    {
+      "id": 53,
+      "key": "a_star",
+      "isMeta": false,
+      "parents": [
+        "dijkstra"
+      ],
+      "names": {
+        "en": "a*",
+        "ko": "A*",
+        "ja": "A*"
+      },
+      "aliases": [
+        "에이",
+        "에이 스타",
+        "a star",
+        "エイスター"
       ],
       "rated": false
     },
@@ -70,6 +185,86 @@
       "rated": true
     },
     {
+      "id": 52,
+      "key": "bayes",
+      "isMeta": false,
+      "parents": [
+        "prob"
+      ],
+      "names": {
+        "ko": "베이즈 정리",
+        "en": "bayes theorem",
+        "ja": "ベイズの定理"
+      },
+      "aliases": [
+        "조건부확률",
+        "bayes rule",
+        "ベイズ定理"
+      ],
+      "rated": false
+    },
+    {
+      "id": 92,
+      "key": "bcc",
+      "isMeta": false,
+      "parents": [],
+      "names": {
+        "ko": "이중 연결 요소",
+        "en": "biconnected component",
+        "ja": "二重接続コンポーネント"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 116,
+      "key": "beats",
+      "isMeta": false,
+      "parents": [
+        "segtree"
+      ],
+      "names": {
+        "ko": "세그먼트 트리 비츠",
+        "en": "segment tree beats",
+        "ja": "セグメント木ビーツ"
+      },
+      "aliases": [
+        "ビーツ"
+      ],
+      "rated": false
+    },
+    {
+      "id": 20,
+      "key": "bellman_ford",
+      "isMeta": false,
+      "parents": [
+        "shortest_path"
+      ],
+      "names": {
+        "ko": "벨만–포드",
+        "en": "bellman–ford",
+        "ja": "ベルマン–フォード法"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 101,
+      "key": "berlekamp",
+      "isMeta": false,
+      "parents": [],
+      "names": {
+        "ko": "벌리캠프–매시",
+        "en": "berlekamp–massey",
+        "ja": "ベルレカンプ–マッシー"
+      },
+      "aliases": [
+        "벌래캠프",
+        "벌레캠프"
+      ],
+      "rated": false
+    },
+    {
       "id": 15,
       "key": "bfs",
       "isMeta": false,
@@ -85,6 +280,42 @@
       "rated": false
     },
     {
+      "id": 122,
+      "key": "bidi_search",
+      "isMeta": false,
+      "parents": [
+        "graph"
+      ],
+      "names": {
+        "ko": "양방향 탐색",
+        "en": "bidirectional search",
+        "ja": "双方向探索"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 72,
+      "key": "big",
+      "isMeta": false,
+      "parents": [],
+      "names": {
+        "ko": "임의 정밀도 및 큰 수 연산",
+        "en": "arbitrary precision and big integers",
+        "ja": "高精度または大きな数の演算"
+      },
+      "aliases": [
+        "빅데시멀",
+        "빅인티저",
+        "고정밀",
+        "무한정밀",
+        "bigint",
+        "bigdecimal",
+        "任意精度演算"
+      ],
+      "rated": false
+    },
+    {
       "id": 34,
       "key": "binary_search",
       "isMeta": false,
@@ -96,6 +327,26 @@
       },
       "aliases": [
         "이진 탐색"
+      ],
+      "rated": false
+    },
+    {
+      "id": 58,
+      "key": "bipartite_graph",
+      "isMeta": false,
+      "parents": [
+        "graph"
+      ],
+      "names": {
+        "ko": "이분 그래프",
+        "en": "bipartite graphs",
+        "ja": "2部グラフ"
+      },
+      "aliases": [
+        "바이파타이트",
+        "二部グラフ",
+        "バイパーティイトグラフ",
+        "二分グラフ"
       ],
       "rated": false
     },
@@ -116,6 +367,19 @@
       "rated": false
     },
     {
+      "id": 104,
+      "key": "birthday",
+      "isMeta": false,
+      "parents": [],
+      "names": {
+        "ko": "생일 문제",
+        "en": "birthday problem",
+        "ja": "誕生日のパラドックス"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
       "id": 29,
       "key": "bitmask",
       "isMeta": false,
@@ -132,6 +396,37 @@
         "bit flags",
         "ビットマスク"
       ],
+      "rated": false
+    },
+    {
+      "id": 130,
+      "key": "bitset",
+      "isMeta": false,
+      "parents": [],
+      "names": {
+        "ko": "비트 집합",
+        "en": "bit sets",
+        "ja": "ビットセット"
+      },
+      "aliases": [
+        "비트셋"
+      ],
+      "rated": false
+    },
+    {
+      "id": 188,
+      "key": "bitset_lcs",
+      "isMeta": false,
+      "parents": [
+        "lcs",
+        "bitset"
+      ],
+      "names": {
+        "ko": "비트 집합을 이용한 LCS 최적화",
+        "en": "lcs using bit sets",
+        "ja": "ビットセットを用いたLCS"
+      },
+      "aliases": [],
       "rated": false
     },
     {
@@ -174,6 +469,73 @@
       "rated": true
     },
     {
+      "id": 115,
+      "key": "bulldozer",
+      "isMeta": false,
+      "parents": [
+        "geom"
+      ],
+      "names": {
+        "ko": "Bulldozer 트릭",
+        "en": "bulldozer trick",
+        "ja": "Bulldozerトリック"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 128,
+      "key": "burnside",
+      "isMeta": false,
+      "parents": [
+        "combinatorics"
+      ],
+      "names": {
+        "ko": "번사이드 보조정리",
+        "en": "burnside's lemma",
+        "ja": "バーンサイドの補題"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 26,
+      "key": "cactus",
+      "isMeta": false,
+      "parents": [
+        "graph"
+      ],
+      "names": {
+        "ko": "선인장",
+        "en": "cactuses",
+        "ja": "サボテングラフ"
+      },
+      "aliases": [
+        "cacti"
+      ],
+      "rated": false
+    },
+    {
+      "id": 36,
+      "key": "calculus",
+      "isMeta": false,
+      "parents": [
+        "math"
+      ],
+      "names": {
+        "ko": "미적분학",
+        "en": "calculus",
+        "ja": "微積分"
+      },
+      "aliases": [
+        "미분",
+        "적분",
+        "積分",
+        "微分"
+      ],
+      "rated": false
+    },
+    {
       "id": 208,
       "key": "calipers",
       "isMeta": false,
@@ -184,6 +546,21 @@
         "ko": "회전하는 캘리퍼스",
         "en": "rotating calipers",
         "ja": "回転するキャリパス"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 146,
+      "key": "cartesian_tree",
+      "isMeta": false,
+      "parents": [
+        "tree"
+      ],
+      "names": {
+        "ko": "데카르트 트리",
+        "ja": "デカルト木",
+        "en": "cartesian trees"
       },
       "aliases": [],
       "rated": false
@@ -207,6 +584,21 @@
       "rated": true
     },
     {
+      "id": 141,
+      "key": "cdq",
+      "isMeta": false,
+      "parents": [
+        "dnc"
+      ],
+      "names": {
+        "ko": "CDQ 분할 정복",
+        "en": "cdq",
+        "ja": "CDQ分割統治"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
       "id": 89,
       "key": "centroid",
       "isMeta": false,
@@ -217,6 +609,37 @@
         "ko": "센트로이드",
         "en": "centroid of a tree",
         "ja": "木の重心"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 90,
+      "key": "centroid_decomp",
+      "isMeta": false,
+      "parents": [
+        "dnc",
+        "centroid"
+      ],
+      "names": {
+        "ko": "센트로이드 분할",
+        "en": "centroid decomposition",
+        "ja": "重心分解"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 174,
+      "key": "chordal_graph",
+      "isMeta": false,
+      "parents": [
+        "graph"
+      ],
+      "names": {
+        "ko": "현 그래프",
+        "ja": "弦グラフ",
+        "en": "chordal graphs"
       },
       "aliases": [],
       "rated": false
@@ -235,6 +658,21 @@
         "컨벡스 헐 최적화",
         "컨벡스 헐 트릭"
       ],
+      "rated": false
+    },
+    {
+      "id": 127,
+      "key": "circulation",
+      "isMeta": false,
+      "parents": [
+        "flow"
+      ],
+      "names": {
+        "ko": "서큘레이션",
+        "en": "circulation",
+        "ja": "循環"
+      },
+      "aliases": [],
       "rated": false
     },
     {
@@ -260,6 +698,59 @@
       "rated": false
     },
     {
+      "id": 108,
+      "key": "conn_profile_dp",
+      "isMeta": false,
+      "parents": [
+        "dp"
+      ],
+      "names": {
+        "ko": "커넥션 프로파일 DP",
+        "en": "connection profile dp",
+        "ja": "接続プロファイルDP"
+      },
+      "aliases": [
+        "커넥션 프로파일을 이용한 다이나믹 프로그래밍",
+        "dynamic programming using connection profile",
+        "接続プロファイル動的計画法"
+      ],
+      "rated": false
+    },
+    {
+      "id": 21,
+      "key": "construct",
+      "isMeta": false,
+      "parents": [],
+      "names": {
+        "ko": "해 구성하기",
+        "en": "constructive",
+        "ja": "構成的"
+      },
+      "aliases": [
+        "구성적",
+        "컨스트럭티브"
+      ],
+      "rated": true
+    },
+    {
+      "id": 54,
+      "key": "crt",
+      "isMeta": false,
+      "parents": [
+        "number_theory"
+      ],
+      "names": {
+        "ko": "중국인의 나머지 정리",
+        "en": "chinese remainder theorem",
+        "ja": "中国人の剰余定理"
+      },
+      "aliases": [
+        "중국 나머지 정리",
+        "チャイニーズレマインダーセオレム"
+      ],
+      "rated": false
+    },
+    {
       "id": 223,
       "key": "cycle_decomp",
       "isMeta": false,
@@ -268,6 +759,67 @@
         "ko": "순열 사이클 분할",
         "en": "permutation cycle decomposition",
         "ja": "順列サイクル分解"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 23,
+      "key": "dag",
+      "isMeta": false,
+      "parents": [
+        "graph"
+      ],
+      "names": {
+        "ko": "방향 비순환 그래프",
+        "en": "directed acyclic graphs",
+        "ja": "有向非巡回グラフ"
+      },
+      "aliases": [
+        "유향 비순환 그래프",
+        "dags"
+      ],
+      "rated": false
+    },
+    {
+      "id": 169,
+      "key": "dancing_links",
+      "isMeta": false,
+      "parents": [],
+      "names": {
+        "ko": "춤추는 링크",
+        "en": "dancing links",
+        "ja": "ダンシングリンク"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 156,
+      "key": "degree_seq",
+      "isMeta": false,
+      "parents": [
+        "graph"
+      ],
+      "names": {
+        "ko": "차수열",
+        "en": "degree sequence",
+        "ja": "次数列"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 140,
+      "key": "delaunay",
+      "isMeta": false,
+      "parents": [
+        "geom"
+      ],
+      "names": {
+        "ko": "델로네 삼각분할",
+        "en": "delaunay triangulation",
+        "ja": "ドロネー三角形分割"
       },
       "aliases": [],
       "rated": false
@@ -288,6 +840,39 @@
       "rated": false
     },
     {
+      "id": 106,
+      "key": "deque_dp",
+      "isMeta": false,
+      "parents": [
+        "dp"
+      ],
+      "names": {
+        "ko": "덱을 이용한 DP",
+        "en": "dp using a deque",
+        "ja": "両端キューDP"
+      },
+      "aliases": [
+        "덱 DP",
+        "両端キューを使用した動的計画法"
+      ],
+      "rated": false
+    },
+    {
+      "id": 165,
+      "key": "deque_trick",
+      "isMeta": false,
+      "parents": [
+        "deque"
+      ],
+      "names": {
+        "ko": "덱을 이용한 구간 최댓값 트릭",
+        "en": "deque range maximum trick",
+        "ja": "デック区間最大値トリック"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
       "id": 16,
       "key": "dfs",
       "isMeta": false,
@@ -298,6 +883,49 @@
         "ko": "깊이 우선 탐색",
         "en": "depth-first search",
         "ja": "深さ優先探索"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 114,
+      "key": "dial",
+      "isMeta": false,
+      "parents": [
+        "shortest_path"
+      ],
+      "names": {
+        "ko": "다이얼",
+        "en": "dial",
+        "ja": "ダイアル"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 173,
+      "key": "diff_array",
+      "isMeta": false,
+      "parents": [],
+      "names": {
+        "ko": "차분 배열 트릭",
+        "en": "difference array",
+        "ja": "差分配列"
+      },
+      "aliases": [
+        "imos"
+      ],
+      "rated": false
+    },
+    {
+      "id": 225,
+      "key": "diff_cryptanalysis",
+      "isMeta": false,
+      "parents": [],
+      "names": {
+        "ko": "차분 공격",
+        "en": "differential cryptanalysis",
+        "ja": "差分解析"
       },
       "aliases": [],
       "rated": false
@@ -317,6 +945,139 @@
       "aliases": [
         "자릿수를 이용한 다이나믹 프로그래밍",
         "桁動的計画法"
+      ],
+      "rated": false
+    },
+    {
+      "id": 19,
+      "key": "dijkstra",
+      "isMeta": false,
+      "parents": [
+        "shortest_path"
+      ],
+      "names": {
+        "ko": "데이크스트라",
+        "en": "dijkstra's",
+        "ja": "ダイクストラ法"
+      },
+      "aliases": [
+        "다익",
+        "다익스트라"
+      ],
+      "rated": false
+    },
+    {
+      "id": 220,
+      "key": "directed_mst",
+      "isMeta": false,
+      "parents": [
+        "graph"
+      ],
+      "names": {
+        "ja": "最小全域有向木",
+        "en": "directed msts",
+        "ko": "유향 MST"
+      },
+      "aliases": [
+        "유향 최소 스패닝 트리",
+        "directed minimum spanning tree"
+      ],
+      "rated": false
+    },
+    {
+      "id": 125,
+      "key": "discrete_kth",
+      "isMeta": false,
+      "parents": [
+        "number_theory"
+      ],
+      "names": {
+        "ko": "이산 k제곱근",
+        "en": "discrete k-th root",
+        "ja": "離散k平方根"
+      },
+      "aliases": [
+        "루트"
+      ],
+      "rated": false
+    },
+    {
+      "id": 123,
+      "key": "discrete_log",
+      "isMeta": false,
+      "parents": [
+        "number_theory"
+      ],
+      "names": {
+        "ko": "이산 로그",
+        "en": "discrete logarithm",
+        "ja": "離散対数"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 124,
+      "key": "discrete_sqrt",
+      "isMeta": false,
+      "parents": [
+        "number_theory"
+      ],
+      "names": {
+        "ko": "이산 제곱근",
+        "en": "discrete square root",
+        "ja": "離散平方根"
+      },
+      "aliases": [
+        "루트"
+      ],
+      "rated": false
+    },
+    {
+      "id": 40,
+      "key": "dnc",
+      "isMeta": false,
+      "parents": [],
+      "names": {
+        "ko": "분할 정복",
+        "en": "divide and conquer",
+        "ja": "分割統治法"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 162,
+      "key": "dnc_opt",
+      "isMeta": false,
+      "parents": [
+        "dp",
+        "dnc"
+      ],
+      "names": {
+        "ko": "분할 정복을 사용한 최적화",
+        "en": "divide and conquer optimization",
+        "ja": "分割統治最適化"
+      },
+      "aliases": [
+        "분할 정복 최적화"
+      ],
+      "rated": false
+    },
+    {
+      "id": 134,
+      "key": "dominator_tree",
+      "isMeta": false,
+      "parents": [
+        "tree"
+      ],
+      "names": {
+        "ko": "도미네이터 트리",
+        "ja": "ドミネータ木",
+        "en": "dominator trees"
+      },
+      "aliases": [
+        "支配木"
       ],
       "rated": false
     },
@@ -377,6 +1138,56 @@
       "rated": false
     },
     {
+      "id": 105,
+      "key": "dual",
+      "isMeta": false,
+      "parents": [],
+      "names": {
+        "ko": "쌍대성",
+        "en": "duality",
+        "ja": "双対性"
+      },
+      "aliases": [
+        "듀얼리티",
+        "デュアリティ"
+      ],
+      "rated": false
+    },
+    {
+      "id": 143,
+      "key": "dual_graph",
+      "isMeta": false,
+      "parents": [
+        "planar_graph"
+      ],
+      "names": {
+        "ko": "쌍대 그래프",
+        "en": "dual graphs",
+        "ja": "双対グラフ"
+      },
+      "aliases": [
+        "듀얼 그래프"
+      ],
+      "rated": false
+    },
+    {
+      "id": 93,
+      "key": "enclosing_circle",
+      "isMeta": false,
+      "parents": [
+        "geom"
+      ],
+      "names": {
+        "ko": "최소 외접원",
+        "en": "minimum enclosing circle",
+        "ja": "最小外接円"
+      },
+      "aliases": [
+        "bounding circle"
+      ],
+      "rated": false
+    },
+    {
       "id": 91,
       "key": "ett",
       "isMeta": false,
@@ -387,6 +1198,161 @@
         "ko": "오일러 경로 테크닉",
         "en": "euler tour technique",
         "ja": "オイラーツアー"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 158,
+      "key": "euclidean",
+      "isMeta": false,
+      "parents": [
+        "number_theory"
+      ],
+      "names": {
+        "ko": "유클리드 호제법",
+        "en": "euclidean algorithm",
+        "ja": "ユークリッドの互除法"
+      },
+      "aliases": [
+        "유클리드 알고리즘"
+      ],
+      "rated": false
+    },
+    {
+      "id": 203,
+      "key": "euler_path",
+      "isMeta": false,
+      "parents": [
+        "graph"
+      ],
+      "names": {
+        "ko": "오일러 경로",
+        "en": "eulerian paths and circuits",
+        "ja": "オイラー路"
+      },
+      "aliases": [
+        "오일러 투어",
+        "euler tour"
+      ],
+      "rated": false
+    },
+    {
+      "id": 83,
+      "key": "euler_phi",
+      "isMeta": false,
+      "parents": [
+        "number_theory"
+      ],
+      "names": {
+        "ko": "오일러 피 함수",
+        "en": "euler totient function",
+        "ja": "オイラーのφ関数"
+      },
+      "aliases": [
+        "오일러 파이",
+        "토션트",
+        "euler phi"
+      ],
+      "rated": false
+    },
+    {
+      "id": 183,
+      "key": "exp_linearity",
+      "isMeta": false,
+      "parents": [
+        "prob"
+      ],
+      "names": {
+        "ko": "기댓값의 선형성",
+        "en": "linearity of expectation",
+        "ja": "期待値の線形性"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 200,
+      "key": "exp_squaring",
+      "isMeta": false,
+      "parents": [
+        "math"
+      ],
+      "names": {
+        "ko": "분할 정복을 이용한 거듭제곱",
+        "en": "exponentiation by squaring",
+        "ja": "二乗法によるべき乗"
+      },
+      "aliases": [
+        "거듭제곱",
+        "제곱"
+      ],
+      "rated": false
+    },
+    {
+      "id": 159,
+      "key": "ext_euclidean",
+      "isMeta": false,
+      "parents": [
+        "number_theory"
+      ],
+      "names": {
+        "ko": "확장 유클리드 호제법",
+        "en": "extended euclidean algorithm",
+        "ja": "拡張ユークリッドの互除法"
+      },
+      "aliases": [
+        "확장 유클리드 알고리즘",
+        "egcd"
+      ],
+      "rated": false
+    },
+    {
+      "id": 64,
+      "key": "fft",
+      "isMeta": false,
+      "parents": [
+        "math"
+      ],
+      "names": {
+        "ko": "고속 푸리에 변환",
+        "en": "fast fourier transform",
+        "ja": "高速フーリエ変換"
+      },
+      "aliases": [
+        "컨볼루션",
+        "푸리에 변환",
+        "polynomial multiplication",
+        "convolution"
+      ],
+      "rated": false
+    },
+    {
+      "id": 24,
+      "key": "flood_fill",
+      "isMeta": false,
+      "parents": [
+        "graph_traversal"
+      ],
+      "names": {
+        "ko": "플러드 필",
+        "en": "flood-fill",
+        "ja": "フラッドフィル"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 154,
+      "key": "floor_sum",
+      "isMeta": false,
+      "parents": [
+        "number_theory"
+      ],
+      "names": {
+        "ko": "유리 등차수열의 내림 합",
+        "en": "sum of floor of rational arithmetic sequence",
+        "ja": "有理数等差数列のfloor和"
       },
       "aliases": [],
       "rated": false
@@ -417,6 +1383,70 @@
       "rated": true
     },
     {
+      "id": 25,
+      "key": "floyd_warshall",
+      "isMeta": false,
+      "parents": [
+        "shortest_path"
+      ],
+      "names": {
+        "ko": "플로이드–워셜",
+        "en": "floyd–warshall",
+        "ja": "ワーシャル–フロイド法"
+      },
+      "aliases": [
+        "플로이드",
+        "플로이드와샬",
+        "플로이드와셜"
+      ],
+      "rated": false
+    },
+    {
+      "id": 189,
+      "key": "flt",
+      "isMeta": false,
+      "parents": [
+        "number_theory"
+      ],
+      "names": {
+        "ko": "페르마의 소정리",
+        "en": "fermat's little theorem",
+        "ja": "フェルマーの小定理"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 443,
+      "key": "fps",
+      "isMeta": false,
+      "parents": [
+        "math"
+      ],
+      "names": {
+        "ko": "형식적 멱급수",
+        "en": "formal power series",
+        "ja": "形式的冪級数"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 175,
+      "key": "func_graph",
+      "isMeta": false,
+      "parents": [
+        "graph"
+      ],
+      "names": {
+        "ko": "함수형 그래프",
+        "ja": "関数型グラフ",
+        "en": "functional graphs"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
       "id": 61,
       "key": "game",
       "isMeta": false,
@@ -431,6 +1461,54 @@
         "nim"
       ],
       "rated": true
+    },
+    {
+      "id": 167,
+      "key": "gaussian_elim",
+      "isMeta": false,
+      "parents": [
+        "linalg"
+      ],
+      "names": {
+        "ko": "가우스 소거법",
+        "en": "gaussian elimination",
+        "ja": "ガウス消去法"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 147,
+      "key": "general_matching",
+      "isMeta": false,
+      "parents": [],
+      "names": {
+        "ko": "일반적인 매칭",
+        "en": "general matching",
+        "ja": "一般的なマッチング"
+      },
+      "aliases": [
+        "부합",
+        "블라섬",
+        "블라썸",
+        "블러섬",
+        "블러썸",
+        "blossom"
+      ],
+      "rated": false
+    },
+    {
+      "id": 182,
+      "key": "genfunc",
+      "isMeta": false,
+      "parents": [],
+      "names": {
+        "ko": "생성 함수",
+        "en": "generating function",
+        "ja": "生成関数"
+      },
+      "aliases": [],
+      "rated": false
     },
     {
       "id": 8,
@@ -451,6 +1529,38 @@
       "rated": true
     },
     {
+      "id": 224,
+      "key": "geom_bool",
+      "isMeta": false,
+      "parents": [
+        "geom"
+      ],
+      "names": {
+        "ko": "도형에서의 불 연산",
+        "en": "boolean operations on shapes",
+        "ja": "図形のブール演算"
+      },
+      "aliases": [
+        "교집합",
+        "병합",
+        "합집합"
+      ],
+      "rated": false
+    },
+    {
+      "id": 179,
+      "key": "gradient_descent",
+      "isMeta": false,
+      "parents": [],
+      "names": {
+        "ko": "경사 하강법",
+        "en": "gradient descent",
+        "ja": "勾配降下法"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
       "id": 3,
       "key": "graph",
       "isMeta": false,
@@ -462,6 +1572,21 @@
       },
       "aliases": [],
       "rated": true
+    },
+    {
+      "id": 9,
+      "key": "graph_traversal",
+      "isMeta": false,
+      "parents": [
+        "graph"
+      ],
+      "names": {
+        "ko": "그래프 탐색",
+        "en": "graph traversal",
+        "ja": "グラフの探索"
+      },
+      "aliases": [],
+      "rated": false
     },
     {
       "id": 6,
@@ -479,6 +1604,173 @@
         "グリーディ"
       ],
       "rated": true
+    },
+    {
+      "id": 77,
+      "key": "green",
+      "isMeta": false,
+      "parents": [
+        "geom",
+        "calculus"
+      ],
+      "names": {
+        "ko": "그린 정리",
+        "en": "green's theorem",
+        "ja": "グリーンの定理"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 145,
+      "key": "grid_graph",
+      "isMeta": false,
+      "parents": [
+        "graph"
+      ],
+      "names": {
+        "ko": "격자 그래프",
+        "ja": "格子グラフ",
+        "en": "grid graphs"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 228,
+      "key": "hackenbush",
+      "isMeta": false,
+      "parents": [
+        "game"
+      ],
+      "names": {
+        "ko": "하켄부시 게임",
+        "en": "hackenbush",
+        "ja": "ハッケンブッシュゲーム"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 137,
+      "key": "hall",
+      "isMeta": false,
+      "parents": [],
+      "names": {
+        "ko": "홀의 결혼 정리",
+        "en": "hall's theorem",
+        "ja": "ホールの定理"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 198,
+      "key": "harmonic",
+      "isMeta": false,
+      "parents": [
+        "math"
+      ],
+      "names": {
+        "ko": "조화수",
+        "en": "harmonic number",
+        "ja": "調和数"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 136,
+      "key": "hash",
+      "isMeta": false,
+      "parents": [],
+      "names": {
+        "ko": "해싱",
+        "en": "hashing",
+        "ja": "ハッシュ化"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 151,
+      "key": "hashset",
+      "isMeta": false,
+      "parents": [
+        "set"
+      ],
+      "names": {
+        "ko": "해시를 사용한 집합과 맵",
+        "en": "sets and maps by hashing",
+        "ja": "ハッシュ化によるセット・マップ"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 33,
+      "key": "heuristic",
+      "isMeta": false,
+      "parents": [],
+      "names": {
+        "ko": "휴리스틱",
+        "en": "heuristics",
+        "ja": "ヒューリスティック"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 94,
+      "key": "hirschberg",
+      "isMeta": false,
+      "parents": [
+        "dnc"
+      ],
+      "names": {
+        "ko": "히르쉬버그",
+        "en": "hirschberg's",
+        "ja": "ヒルシェベルグ"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 85,
+      "key": "hld",
+      "isMeta": false,
+      "parents": [
+        "tree"
+      ],
+      "names": {
+        "ko": "Heavy-light 분할",
+        "en": "heavy-light decomposition",
+        "ja": "ヘビー・ライト分解"
+      },
+      "aliases": [
+        "centroid path decomposition",
+        "HL分解",
+        "重い軽い分解",
+        "ヘビーライト分解"
+      ],
+      "rated": false
+    },
+    {
+      "id": 60,
+      "key": "hpi",
+      "isMeta": false,
+      "parents": [
+        "geom"
+      ],
+      "names": {
+        "ko": "반평면 교집합",
+        "en": "half plane intersection",
+        "ja": "半平面交"
+      },
+      "aliases": [
+        "ハーフプレーン交"
+      ],
+      "rated": false
     },
     {
       "id": 62,
@@ -499,6 +1791,43 @@
       "rated": false
     },
     {
+      "id": 172,
+      "key": "hungarian",
+      "isMeta": false,
+      "parents": [],
+      "names": {
+        "ko": "헝가리안",
+        "en": "hungarian",
+        "ja": "ハンガリアン"
+      },
+      "aliases": [
+        "assignment problem",
+        "weighted bipartite matching"
+      ],
+      "rated": false
+    },
+    {
+      "id": 181,
+      "key": "hyper_geom",
+      "isMeta": false,
+      "parents": [
+        "geom"
+      ],
+      "names": {
+        "ko": "4차원 이상의 기하학",
+        "en": "hyperdimensional geometry",
+        "ja": "4次元以上での幾何学"
+      },
+      "aliases": [
+        "5차원",
+        "6차원",
+        "7차원",
+        "8차원",
+        "9차원"
+      ],
+      "rated": false
+    },
+    {
       "id": 7,
       "key": "impl",
       "isMeta": false,
@@ -510,6 +1839,65 @@
       },
       "aliases": [],
       "rated": true
+    },
+    {
+      "id": 192,
+      "key": "incl_excl",
+      "isMeta": false,
+      "parents": [],
+      "names": {
+        "ko": "포함 배제의 원리",
+        "en": "inclusion and exclusion",
+        "ja": "包除原理"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 113,
+      "key": "invariant",
+      "isMeta": false,
+      "parents": [],
+      "names": {
+        "ko": "불변량 찾기",
+        "en": "finding invariants",
+        "ja": "不変量"
+      },
+      "aliases": [
+        "不変性"
+      ],
+      "rated": false
+    },
+    {
+      "id": 193,
+      "key": "kinetic_segtree",
+      "isMeta": false,
+      "parents": [
+        "segtree"
+      ],
+      "names": {
+        "ko": "키네틱 세그먼트 트리",
+        "en": "kinetic segment trees",
+        "ja": "動的セグメント木"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 121,
+      "key": "kitamasa",
+      "isMeta": false,
+      "parents": [],
+      "names": {
+        "ko": "다항식을 이용한 선형점화식 계산",
+        "en": "linear recurrence calculation by polynomials",
+        "ja": "多項式による線形漸化式の計算"
+      },
+      "aliases": [
+        "키타마사",
+        "きたまさ法"
+      ],
+      "rated": false
     },
     {
       "id": 131,
@@ -543,6 +1931,36 @@
       "aliases": [
         "냅색"
       ],
+      "rated": false
+    },
+    {
+      "id": 138,
+      "key": "knuth",
+      "isMeta": false,
+      "parents": [
+        "dp"
+      ],
+      "names": {
+        "ko": "크누스 최적화",
+        "en": "knuth optimization",
+        "ja": "クヌース最適化"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 133,
+      "key": "knuth_x",
+      "isMeta": false,
+      "parents": [
+        "backtrack"
+      ],
+      "names": {
+        "ko": "크누스 X",
+        "en": "knuth's x",
+        "ja": "クヌース X"
+      },
+      "aliases": [],
       "rated": false
     },
     {
@@ -582,6 +2000,70 @@
       "rated": false
     },
     {
+      "id": 82,
+      "key": "lcs",
+      "isMeta": false,
+      "parents": [],
+      "names": {
+        "ko": "최장 공통 부분 수열 문제",
+        "en": "longest common subsequence",
+        "ja": "最長共通部分列"
+      },
+      "aliases": [
+        "최대 공통 부분 수열",
+        "가장 긴 공통 부분 수열"
+      ],
+      "rated": false
+    },
+    {
+      "id": 187,
+      "key": "lgv",
+      "isMeta": false,
+      "parents": [
+        "linalg"
+      ],
+      "names": {
+        "ko": "린드스트롬–게셀–비엔노 보조정리",
+        "en": "lindström–gessel–viennot lemma",
+        "ja": "リンドストレーム–ゲッセル–ビエンノ補題"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 184,
+      "key": "lichao",
+      "isMeta": false,
+      "parents": [
+        "segtree"
+      ],
+      "names": {
+        "ko": "리 차오 트리",
+        "en": "li chao trees",
+        "ja": "Li Chao木"
+      },
+      "aliases": [
+        "リチャオツリー",
+        "リチャオ木"
+      ],
+      "rated": false
+    },
+    {
+      "id": 48,
+      "key": "linalg",
+      "isMeta": false,
+      "parents": [
+        "math"
+      ],
+      "names": {
+        "ko": "선형대수학",
+        "en": "linear algebra",
+        "ja": "線形代数"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
       "id": 196,
       "key": "line_intersect",
       "isMeta": false,
@@ -597,6 +2079,128 @@
       "rated": false
     },
     {
+      "id": 170,
+      "key": "linkcut",
+      "isMeta": false,
+      "parents": [
+        "tree"
+      ],
+      "names": {
+        "ko": "링크 컷 트리",
+        "en": "link cut trees",
+        "ja": "リンク・カット木"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 78,
+      "key": "linked_list",
+      "isMeta": false,
+      "parents": [
+        "ds"
+      ],
+      "names": {
+        "ko": "연결 리스트",
+        "en": "linked list",
+        "ja": "連結リスト"
+      },
+      "aliases": [
+        "링크드 리스트"
+      ],
+      "rated": false
+    },
+    {
+      "id": 157,
+      "key": "lis",
+      "isMeta": false,
+      "parents": [],
+      "names": {
+        "ko": "가장 긴 증가하는 부분 수열 문제",
+        "en": "longest increasing sequence problem",
+        "ja": "最長増加部分列問題"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 80,
+      "key": "lp",
+      "isMeta": false,
+      "parents": [],
+      "names": {
+        "ko": "선형 계획법",
+        "en": "linear programming",
+        "ja": "線型計画法"
+      },
+      "aliases": [
+        "리니어 프로그래밍"
+      ],
+      "rated": false
+    },
+    {
+      "id": 152,
+      "key": "lte",
+      "isMeta": false,
+      "parents": [
+        "number_theory"
+      ],
+      "names": {
+        "ko": "지수승강 보조정리",
+        "en": "lifting the exponent lemma",
+        "ja": "指数降昇補助定理"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 79,
+      "key": "lucas",
+      "isMeta": false,
+      "parents": [
+        "number_theory"
+      ],
+      "names": {
+        "ko": "뤼카 정리",
+        "en": "lucas's theorem",
+        "ja": "ルカスの定理"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 135,
+      "key": "majority_vote",
+      "isMeta": false,
+      "parents": [],
+      "names": {
+        "ko": "보이어–무어 다수결 투표",
+        "en": "boyer–moore majority vote",
+        "ja": "ボイヤー-ムーア多数投票"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 199,
+      "key": "manacher",
+      "isMeta": false,
+      "parents": [
+        "string"
+      ],
+      "names": {
+        "ko": "매내처",
+        "en": "manacher's",
+        "ja": "マナッハー法"
+      },
+      "aliases": [
+        "회문 부분문자열",
+        "팰린드롬 찾기",
+        "最長回文部分文字列"
+      ],
+      "rated": false
+    },
+    {
       "id": 1,
       "key": "math",
       "isMeta": false,
@@ -608,6 +2212,34 @@
       },
       "aliases": [],
       "rated": true
+    },
+    {
+      "id": 102,
+      "key": "matroid",
+      "isMeta": false,
+      "parents": [],
+      "names": {
+        "ko": "매트로이드",
+        "en": "matroid",
+        "ja": "マトロイド"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 117,
+      "key": "max_subarr",
+      "isMeta": false,
+      "parents": [],
+      "names": {
+        "ko": "최대 부분 배열 문제",
+        "en": "maximum subarray",
+        "ja": "最大部分配列問題"
+      },
+      "aliases": [
+        "kadane"
+      ],
+      "rated": false
     },
     {
       "id": 185,
@@ -652,6 +2284,22 @@
       "rated": false
     },
     {
+      "id": 194,
+      "key": "miller_rabin",
+      "isMeta": false,
+      "parents": [
+        "number_theory",
+        "prime_test"
+      ],
+      "names": {
+        "ko": "밀러–라빈 소수 판별법",
+        "en": "miller–rabin",
+        "ja": "ミラー–ラビン素数判定法"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
       "id": 148,
       "key": "mitm",
       "isMeta": false,
@@ -688,6 +2336,109 @@
       "rated": false
     },
     {
+      "id": 201,
+      "key": "mobius_inversion",
+      "isMeta": false,
+      "parents": [
+        "number_theory"
+      ],
+      "names": {
+        "ko": "뫼비우스 반전 공식",
+        "en": "möbius inversion",
+        "ja": "メビウスの反転公式"
+      },
+      "aliases": [
+        "mobius inversion"
+      ],
+      "rated": false
+    },
+    {
+      "id": 31,
+      "key": "modinv",
+      "isMeta": false,
+      "parents": [
+        "number_theory"
+      ],
+      "names": {
+        "ko": "모듈로 곱셈 역원",
+        "en": "modular multiplicative inverse",
+        "ja": "モジュラ逆数"
+      },
+      "aliases": [
+        "모듈로 역원",
+        "modular inverse",
+        "inverse modulo"
+      ],
+      "rated": false
+    },
+    {
+      "id": 177,
+      "key": "monotone_queue_opt",
+      "isMeta": false,
+      "parents": [
+        "dp"
+      ],
+      "names": {
+        "ko": "단조 큐를 이용한 최적화",
+        "en": "monotone queue optimization",
+        "ja": "単調キューを用いた最適化"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 76,
+      "key": "mst",
+      "isMeta": false,
+      "parents": [
+        "graph"
+      ],
+      "names": {
+        "ko": "최소 스패닝 트리",
+        "ja": "最小全域木",
+        "en": "minimum spanning trees"
+      },
+      "aliases": [
+        "최소 신장 트리",
+        "最小スパニングツリー"
+      ],
+      "rated": false
+    },
+    {
+      "id": 168,
+      "key": "multipoint_eval",
+      "isMeta": false,
+      "parents": [
+        "fft"
+      ],
+      "names": {
+        "ko": "다중 대입값 계산",
+        "en": "multipoint evaluation",
+        "ja": "多点評価"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 218,
+      "key": "multi_segtree",
+      "isMeta": false,
+      "parents": [
+        "segtree"
+      ],
+      "names": {
+        "ko": "다차원 세그먼트 트리",
+        "en": "multidimensional segment tree",
+        "ja": "多次元セグメント木"
+      },
+      "aliases": [
+        "구간 트리",
+        "세그 트리",
+        "펜윅"
+      ],
+      "rated": false
+    },
+    {
       "id": 27,
       "key": "number_theory",
       "isMeta": false,
@@ -701,6 +2452,23 @@
       },
       "aliases": [],
       "rated": true
+    },
+    {
+      "id": 118,
+      "key": "numerical_analysis",
+      "isMeta": false,
+      "parents": [
+        "math"
+      ],
+      "names": {
+        "ko": "수치해석",
+        "en": "numerical analysis",
+        "ja": "数値解析"
+      },
+      "aliases": [
+        "수학"
+      ],
+      "rated": false
     },
     {
       "id": 47,
@@ -718,6 +2486,42 @@
         "offline query",
         "batch query",
         "バッチクエリ"
+      ],
+      "rated": false
+    },
+    {
+      "id": 226,
+      "key": "offline_dyn_conn",
+      "isMeta": false,
+      "parents": [
+        "graph",
+        "dnc",
+        "offline",
+        "dsu"
+      ],
+      "names": {
+        "ko": "오프라인 동적 연결성 판정",
+        "en": "offline dynamic connectivity",
+        "ja": "オフライン動的連結性"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 207,
+      "key": "palindrome_tree",
+      "isMeta": false,
+      "parents": [
+        "string",
+        "tree"
+      ],
+      "names": {
+        "ko": "회문 트리",
+        "en": "palindrome tree",
+        "ja": "回文木"
+      },
+      "aliases": [
+        "팰린드롬 트리"
       ],
       "rated": false
     },
@@ -740,6 +2544,166 @@
       "rated": false
     },
     {
+      "id": 110,
+      "key": "parity",
+      "isMeta": false,
+      "parents": [],
+      "names": {
+        "ko": "홀짝성",
+        "en": "parity",
+        "ja": "パリティ"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 69,
+      "key": "parse",
+      "isMeta": false,
+      "parents": [
+        "string"
+      ],
+      "names": {
+        "ko": "파싱",
+        "en": "parsing",
+        "ja": "パージング"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 87,
+      "key": "pbs",
+      "isMeta": false,
+      "parents": [
+        "binary_search"
+      ],
+      "names": {
+        "ko": "병렬 이분 탐색",
+        "en": "parallel binary search",
+        "ja": "並列二分探索"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 68,
+      "key": "physics",
+      "isMeta": false,
+      "parents": [],
+      "names": {
+        "ko": "물리학",
+        "en": "physics",
+        "ja": "物理"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 112,
+      "key": "pick",
+      "isMeta": false,
+      "parents": [
+        "geom"
+      ],
+      "names": {
+        "ko": "픽의 정리",
+        "en": "pick's theorem",
+        "ja": "ピックの定理"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 67,
+      "key": "pigeonhole",
+      "isMeta": false,
+      "parents": [],
+      "names": {
+        "ko": "비둘기집 원리",
+        "en": "pigeonhole principle",
+        "ja": "鳩の巣原理"
+      },
+      "aliases": [
+        "ハトの巣原理",
+        "ピジョンホール原理"
+      ],
+      "rated": false
+    },
+    {
+      "id": 111,
+      "key": "pisano",
+      "isMeta": false,
+      "parents": [],
+      "names": {
+        "ko": "피사노 주기",
+        "en": "pisano period",
+        "ja": "ピサーノ周期"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 100,
+      "key": "planar_graph",
+      "isMeta": false,
+      "parents": [
+        "graph"
+      ],
+      "names": {
+        "ko": "평면 그래프",
+        "ja": "平面グラフ",
+        "en": "planar graphs"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 204,
+      "key": "point_in_convex",
+      "isMeta": false,
+      "parents": [
+        "geom"
+      ],
+      "names": {
+        "ko": "볼록 다각형 내부의 점 판정",
+        "en": "point in convex polygon check",
+        "ja": "凸多角形の点包含判定"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 205,
+      "key": "point_in_nonconvex",
+      "isMeta": false,
+      "parents": [
+        "geom"
+      ],
+      "names": {
+        "ko": "오목 다각형 내부의 점 판정",
+        "en": "point in non-convex polygon check",
+        "ja": "非凸多角形の点包含判定"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 210,
+      "key": "pollard_rho",
+      "isMeta": false,
+      "parents": [
+        "prime_factor"
+      ],
+      "names": {
+        "ko": "폴라드 로",
+        "en": "pollard rho",
+        "ja": "ポラード・ロー素因数分解法"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
       "id": 66,
       "key": "poly_area",
       "isMeta": false,
@@ -757,6 +2721,21 @@
       "rated": false
     },
     {
+      "id": 166,
+      "key": "poly_interpol",
+      "isMeta": false,
+      "parents": [
+        "math"
+      ],
+      "names": {
+        "ko": "다항식 보간법",
+        "en": "polynomial interpolation",
+        "ja": "多項式補間"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
       "id": 160,
       "key": "pq",
       "isMeta": false,
@@ -771,6 +2750,26 @@
       "aliases": [
         "힙",
         "heaps"
+      ],
+      "rated": false
+    },
+    {
+      "id": 44,
+      "key": "precompute",
+      "isMeta": false,
+      "parents": [],
+      "names": {
+        "ko": "런타임 전의 전처리",
+        "en": "precomputation",
+        "ja": "事前計算"
+      },
+      "aliases": [
+        "전처리",
+        "미리 계산하기",
+        "룩업 테이블",
+        "lookup table",
+        "前処理",
+        "プリコンピューテーション"
       ],
       "rated": false
     },
@@ -793,6 +2792,63 @@
         "プレフィックス和",
         "部分和",
         "前置和"
+      ],
+      "rated": false
+    },
+    {
+      "id": 63,
+      "key": "prime_factor",
+      "isMeta": false,
+      "parents": [
+        "number_theory"
+      ],
+      "names": {
+        "ko": "소인수분해",
+        "en": "prime factors",
+        "ja": "素因数"
+      },
+      "aliases": [
+        "素因数分解",
+        "素数分解"
+      ],
+      "rated": false
+    },
+    {
+      "id": 209,
+      "key": "prime_sieve",
+      "isMeta": false,
+      "parents": [
+        "number_theory",
+        "prime_test"
+      ],
+      "names": {
+        "ko": "에라토스테네스의 체",
+        "en": "sieve of eratosthenes",
+        "ja": "エラトステネスの篩"
+      },
+      "aliases": [
+        "소수",
+        "에라체",
+        "prime"
+      ],
+      "rated": false
+    },
+    {
+      "id": 38,
+      "key": "prime_test",
+      "isMeta": false,
+      "parents": [
+        "number_theory"
+      ],
+      "names": {
+        "ko": "소수 판정",
+        "en": "primality test",
+        "ja": "素数性テスト"
+      },
+      "aliases": [
+        "소수 판별",
+        "prime check",
+        "素数判定"
       ],
       "rated": false
     },
@@ -836,6 +2892,23 @@
       "rated": false
     },
     {
+      "id": 98,
+      "key": "pythagorean",
+      "isMeta": false,
+      "parents": [
+        "geom"
+      ],
+      "names": {
+        "ko": "피타고라스 정리",
+        "en": "pythagorean theorem",
+        "ja": "ピタゴラスの定理"
+      },
+      "aliases": [
+        "right triangle theorem"
+      ],
+      "rated": false
+    },
+    {
       "id": 18,
       "key": "queue",
       "isMeta": false,
@@ -853,6 +2926,62 @@
       "rated": false
     },
     {
+      "id": 206,
+      "key": "rabin_karp",
+      "isMeta": false,
+      "parents": [
+        "string",
+        "hash"
+      ],
+      "names": {
+        "ko": "라빈–카프",
+        "en": "rabin–karp",
+        "ja": "ラビン-カープ文字列検索"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 30,
+      "key": "random",
+      "isMeta": false,
+      "parents": [],
+      "names": {
+        "ko": "무작위화",
+        "en": "randomization",
+        "ja": "ランダム化"
+      },
+      "aliases": [
+        "랜덤",
+        "임의화",
+        "몬테카를로",
+        "probabilistic",
+        "monte carlo",
+        "無作為化"
+      ],
+      "rated": false
+    },
+    {
+      "id": 84,
+      "key": "rbtree",
+      "isMeta": false,
+      "parents": [
+        "tree"
+      ],
+      "names": {
+        "ko": "레드-블랙 트리",
+        "en": "red-black trees",
+        "ja": "赤黒木"
+      },
+      "aliases": [
+        "RB 트리",
+        "rb tree",
+        "RB木",
+        "レッドブラックツリー"
+      ],
+      "rated": false
+    },
+    {
       "id": 161,
       "key": "recursion",
       "isMeta": false,
@@ -861,6 +2990,72 @@
         "ko": "재귀",
         "en": "recursion",
         "ja": "再帰"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 163,
+      "key": "regex",
+      "isMeta": false,
+      "parents": [
+        "string"
+      ],
+      "names": {
+        "ko": "정규 표현식",
+        "ja": "正規表現",
+        "en": "regular expressions"
+      },
+      "aliases": [
+        "정규식"
+      ],
+      "rated": false
+    },
+    {
+      "id": 229,
+      "key": "rerooting",
+      "isMeta": false,
+      "parents": [
+        "tree_dp"
+      ],
+      "names": {
+        "ko": "트리에서의 전방향 DP",
+        "en": "rerooting on trees",
+        "ja": "木の全方向DP"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 81,
+      "key": "rope",
+      "isMeta": false,
+      "parents": [
+        "string",
+        "ds"
+      ],
+      "names": {
+        "ko": "로프",
+        "ja": "ロープ",
+        "en": "ropes"
+      },
+      "aliases": [
+        "ひも",
+        "縄"
+      ],
+      "rated": false
+    },
+    {
+      "id": 178,
+      "key": "sa",
+      "isMeta": false,
+      "parents": [
+        "heuristic"
+      ],
+      "names": {
+        "ko": "담금질 기법",
+        "en": "simulated annealing",
+        "ja": "焼き鈍し法"
       },
       "aliases": [],
       "rated": false
@@ -957,6 +3152,21 @@
       "rated": true
     },
     {
+      "id": 126,
+      "key": "slope_trick",
+      "isMeta": false,
+      "parents": [],
+      "names": {
+        "ko": "함수 개형을 이용한 최적화",
+        "en": "slope trick",
+        "ja": "斜率トリック"
+      },
+      "aliases": [
+        "슬로프 트릭"
+      ],
+      "rated": false
+    },
+    {
       "id": 132,
       "key": "small_to_large",
       "isMeta": false,
@@ -991,6 +3201,57 @@
         "ソーティング",
         "並び替え"
       ],
+      "rated": false
+    },
+    {
+      "id": 88,
+      "key": "sos",
+      "isMeta": false,
+      "parents": [
+        "dp"
+      ],
+      "names": {
+        "en": "sum over subsets dp",
+        "ko": "부분집합의 합 DP",
+        "ja": "部分集合合計DP"
+      },
+      "aliases": [
+        "部分集合合計動的計画法",
+        "サブセット合計DP",
+        "부분집합의 합 다이나믹 프로그래밍"
+      ],
+      "rated": false
+    },
+    {
+      "id": 216,
+      "key": "sparse_table",
+      "isMeta": false,
+      "parents": [
+        "ds"
+      ],
+      "names": {
+        "ko": "희소 배열",
+        "en": "sparse table",
+        "ja": "スパーステーブル"
+      },
+      "aliases": [
+        "스파스 어레이"
+      ],
+      "rated": false
+    },
+    {
+      "id": 211,
+      "key": "splay_tree",
+      "isMeta": false,
+      "parents": [
+        "tree"
+      ],
+      "names": {
+        "ko": "스플레이 트리",
+        "en": "splay trees",
+        "ja": "スプレー木"
+      },
+      "aliases": [],
       "rated": false
     },
     {
@@ -1034,6 +3295,19 @@
       "rated": false
     },
     {
+      "id": 144,
+      "key": "stable_marriage",
+      "isMeta": false,
+      "parents": [],
+      "names": {
+        "ko": "안정 결혼 문제",
+        "en": "stable marriage problem",
+        "ja": "安定結婚問題"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
       "id": 17,
       "key": "stack",
       "isMeta": false,
@@ -1072,6 +3346,24 @@
       "rated": false
     },
     {
+      "id": 219,
+      "key": "stoer_wagner",
+      "isMeta": false,
+      "parents": [
+        "graph"
+      ],
+      "names": {
+        "ko": "스토어–바그너",
+        "en": "stoer–wagner",
+        "ja": "ストア・ワーグナー"
+      },
+      "aliases": [
+        "전역 최소 컷",
+        "global min cut"
+      ],
+      "rated": false
+    },
+    {
       "id": 4,
       "key": "string",
       "isMeta": false,
@@ -1099,6 +3391,22 @@
         "ko": "접미사 배열과 LCP 배열",
         "en": "suffix and lcp array",
         "ja": "接尾辞配列・LCP配列"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 86,
+      "key": "suffix_tree",
+      "isMeta": false,
+      "parents": [
+        "string",
+        "trie"
+      ],
+      "names": {
+        "ko": "접미사 트리",
+        "ja": "接尾辞木",
+        "en": "suffix trees"
       },
       "aliases": [],
       "rated": false
@@ -1136,6 +3444,62 @@
       "rated": false
     },
     {
+      "id": 35,
+      "key": "ternary_search",
+      "isMeta": false,
+      "parents": [],
+      "names": {
+        "ko": "삼분 탐색",
+        "en": "ternary search",
+        "ja": "三分探索"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 215,
+      "key": "toposort",
+      "isMeta": false,
+      "parents": [
+        "dag"
+      ],
+      "names": {
+        "ko": "위상 정렬",
+        "en": "topological sorting",
+        "ja": "トポロジカルソート"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 95,
+      "key": "top_tree",
+      "isMeta": false,
+      "parents": [
+        "tree"
+      ],
+      "names": {
+        "ko": "탑 트리",
+        "ja": "トップツリー",
+        "en": "top trees"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 56,
+      "key": "traceback",
+      "isMeta": false,
+      "parents": [],
+      "names": {
+        "ko": "역추적",
+        "en": "traceback",
+        "ja": "トレースバック"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
       "id": 11,
       "key": "tree",
       "isMeta": false,
@@ -1153,6 +3517,81 @@
       "rated": true
     },
     {
+      "id": 150,
+      "key": "treeset",
+      "isMeta": false,
+      "parents": [
+        "set"
+      ],
+      "names": {
+        "ko": "트리를 사용한 집합과 맵",
+        "en": "sets and maps by trees",
+        "ja": "木によるセット・マップ"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 202,
+      "key": "treewidth",
+      "isMeta": false,
+      "parents": [
+        "tree"
+      ],
+      "names": {
+        "ko": "제한된 트리 너비",
+        "en": "treewidth",
+        "ja": "木幅"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 221,
+      "key": "tree_compress",
+      "isMeta": false,
+      "parents": [
+        "tree"
+      ],
+      "names": {
+        "ko": "트리 압축",
+        "en": "tree compression",
+        "ja": "木圧縮"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 186,
+      "key": "tree_decomp",
+      "isMeta": false,
+      "parents": [
+        "graph"
+      ],
+      "names": {
+        "ko": "트리 분할",
+        "en": "tree decomposition",
+        "ja": "木分解"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 171,
+      "key": "tree_diameter",
+      "isMeta": false,
+      "parents": [
+        "tree"
+      ],
+      "names": {
+        "ko": "트리의 지름",
+        "en": "diameter of a tree",
+        "ja": "木の直径"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
       "id": 109,
       "key": "tree_dp",
       "isMeta": false,
@@ -1168,6 +3607,24 @@
       "aliases": [
         "트리에서의 다이나믹 프로그래밍",
         "木上の動的計画法"
+      ],
+      "rated": false
+    },
+    {
+      "id": 155,
+      "key": "tree_isomorphism",
+      "isMeta": false,
+      "parents": [
+        "tree"
+      ],
+      "names": {
+        "ko": "트리 동형 사상",
+        "en": "tree isomorphism",
+        "ja": "木の同型性判定"
+      },
+      "aliases": [
+        "아이소모피즘",
+        "위상"
       ],
       "rated": false
     },
@@ -1226,6 +3683,22 @@
       "rated": false
     },
     {
+      "id": 70,
+      "key": "utf8",
+      "isMeta": false,
+      "parents": [
+        "string",
+        "parse"
+      ],
+      "names": {
+        "ko": "UTF-8 입력 처리",
+        "en": "utf-8 inputs",
+        "ja": "UTF-8入力の処理"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
       "id": 222,
       "key": "value_compress",
       "isMeta": false,
@@ -1239,6 +3712,41 @@
       "rated": false
     },
     {
+      "id": 227,
+      "key": "vef",
+      "isMeta": false,
+      "parents": [
+        "geom"
+      ],
+      "names": {
+        "ko": "V-E+F",
+        "en": "v-e+f",
+        "ja": "V-E+F"
+      },
+      "aliases": [
+        "오일러 지표",
+        "χ",
+        "euler characteristic",
+        "オイラー特性"
+      ],
+      "rated": false
+    },
+    {
+      "id": 212,
+      "key": "voronoi",
+      "isMeta": false,
+      "parents": [
+        "geom"
+      ],
+      "names": {
+        "ko": "보로노이 다이어그램",
+        "en": "voronoi diagram",
+        "ja": "ボロノイ図"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
       "id": 74,
       "key": "window",
       "isMeta": false,
@@ -1247,6 +3755,36 @@
         "ko": "슬라이딩 윈도우",
         "ja": "スライディングウィンドウ",
         "en": "sliding windows"
+      },
+      "aliases": [],
+      "rated": false
+    },
+    {
+      "id": 176,
+      "key": "xor_basis",
+      "isMeta": false,
+      "parents": [],
+      "names": {
+        "ko": "배타적 논리합 기저",
+        "en": "xor basis",
+        "ja": "XOR基底"
+      },
+      "aliases": [
+        "GF(2)"
+      ],
+      "rated": false
+    },
+    {
+      "id": 153,
+      "key": "z",
+      "isMeta": false,
+      "parents": [
+        "string"
+      ],
+      "names": {
+        "ko": "Z",
+        "en": "z",
+        "ja": "Z"
       },
       "aliases": [],
       "rated": false

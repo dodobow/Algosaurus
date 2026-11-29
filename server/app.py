@@ -8,6 +8,7 @@ from urllib.parse import parse_qs, urlsplit
 from .api import ApiError, SolvedApi
 from .service import Service
 from .config import load_env
+from .snapshots import SnapshotStore
 
 
 def handler_for(service, extension_ids=()):
@@ -46,7 +47,44 @@ def handler_for(service, extension_ids=()):
             self.wfile.write(body)
 
         def do_OPTIONS(self):
-            self.reply(405, {"error": {"code": "METHOD_NOT_ALLOWED", "message": "GET만 지원해."}})
+            try:
+                self.allowed_origin = self.origin()
+                if urlsplit(self.path).path != '/api/profile/refresh':
+                    raise ApiError(404, 'NOT_FOUND', '지원하지 않는 기능이야.')
+                self.send_response(204)
+                if self.allowed_origin:
+                    self.send_header('Access-Control-Allow-Origin', self.allowed_origin)
+                    self.send_header('Vary', 'Origin')
+                self.send_header('Access-Control-Allow-Methods', 'POST')
+                self.send_header('Access-Control-Allow-Headers', 'Content-Type')
+                self.end_headers()
+            except ApiError as error:
+                self.reply(error.status, {'error': {'code': error.code, 'message': str(error)}})
+
+        def do_POST(self):
+            try:
+                if self.headers.get('Host') not in {f'127.0.0.1:{self.server.server_port}', f'localhost:{self.server.server_port}'}:
+                    raise ApiError(403, 'HOST_DENIED', '로컬 서버 주소를 확인해 줘.')
+                self.allowed_origin = self.origin()
+                if self.path != '/api/profile/refresh' or self.headers.get('Transfer-Encoding'):
+                    raise ApiError(404, 'NOT_FOUND', '지원하지 않는 기능이야.')
+                try:
+                    length = int(self.headers.get('Content-Length', '0'))
+                    if not 0 < length <= 1024:
+                        raise ValueError()
+                    body = json.loads(self.rfile.read(length))
+                except (ValueError, UnicodeError):
+                    raise ApiError(400, 'INVALID_BODY', '조회할 계정 정보를 확인해주세요.') from None
+                if not isinstance(body, dict) or set(body) != {'handle'}:
+                    raise ApiError(400, 'INVALID_BODY', '조회할 계정 정보를 확인해주세요.')
+                self.reply(200, service.refresh(body['handle']))
+            except ApiError as error:
+                self.reply(error.status, {'error': {'code': error.code, 'message': str(error), 'retryAfter': error.retry_after}}, error.retry_after)
+            except ConnectionError:
+                pass
+            except Exception:
+                logging.exception('Refresh failed')
+                self.reply(500, {'error': {'code': 'INTERNAL_ERROR', 'message': '서버 처리 중 오류가 발생했어.'}})
 
         def do_GET(self):
             try:
@@ -74,11 +112,11 @@ def handler_for(service, extension_ids=()):
                 self.reply(500, {"error": {"code": "INTERNAL_ERROR", "message": "서버 처리 중 오류가 발생했어."}})
 
         def feature(self, path, params):
-            if path in {'/api/tags', '/api/inner'} and {'handle'} <= set(params) <= {'handle', 'goal', 'difficulty', 'mode'}:
+            if path in {'/api/tags', '/api/inner'} and {'handle'} <= set(params) <= {'handle', 'goal', 'difficulty', 'mode', 'snapshotAt', 'snapshotRevision'}:
                 return service.analyze_tags(params) if path == '/api/tags' else service.analyze_inner(params)
-            if path == "/api/analysis" and {"handle"} <= set(params) <= {"handle", "goal", "difficulty", "mode"}:
+            if path == "/api/analysis" and {"handle"} <= set(params) <= {"handle", "goal", "difficulty", "mode", "snapshotAt", "snapshotRevision"}:
                 return service.analyze(params)
-            if path == "/api/recommend" and {"handle"} <= set(params) <= {"handle", "goal", "difficulty", "mode", "weak"}:
+            if path == "/api/recommend" and {"handle"} <= set(params) <= {"handle", "goal", "difficulty", "mode", "weak", "snapshotAt", "snapshotRevision"}:
                 return service.recommend(params)
             raise ApiError(404, "NOT_FOUND", "지원하지 않는 기능이야.")
 
@@ -90,7 +128,11 @@ def main():
     port = int(os.environ.get("PORT", "8765"))
     api = SolvedApi(os.environ.get("SOLVED_CLIENT_ID", ""), os.environ.get("SOLVED_CLIENT_SECRET", ""))
     ids = tuple(filter(None, os.environ.get("ALLOWED_EXTENSION_IDS", "").split(",")))
-    server = ThreadingHTTPServer(("127.0.0.1", port), handler_for(Service(api), ids))
+    store = SnapshotStore(os.environ.get('DATA_PATH', '.local/algosaurus.sqlite3'))
+    limit = int(os.environ.get('DAILY_REFRESH_LIMIT', '20'))
+    if not 1 <= limit <= 100:
+        raise ValueError('DAILY_REFRESH_LIMIT must be between 1 and 100')
+    server = ThreadingHTTPServer(("127.0.0.1", port), handler_for(Service(api, store, limit), ids))
     print(f"Algosaurus: http://127.0.0.1:{port} (solved.ac API v4)", flush=True)
     try:
         server.serve_forever()
@@ -98,6 +140,7 @@ def main():
         pass
     finally:
         server.server_close()
+        store.close()
 
 
 if __name__ == "__main__":

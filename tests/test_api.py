@@ -8,6 +8,16 @@ from server.service import handle_value
 
 
 class ApiTests(unittest.TestCase):
+    def test_response_rate_headers_reduce_the_local_budget(self):
+        def transport(*args, **kwargs):
+            response = io.BytesIO(b'{}')
+            response.headers = {'X-RateLimit-Limit': '100', 'X-RateLimit-Remaining': '4'}
+            return response
+        api = SolvedApi('app', 'secret', transport, clock=lambda: 1)
+        api.get('/tags')
+        self.assertEqual(api.capacity, 100)
+        self.assertEqual(api.tokens, 4)
+
     def test_local_budget_waits_for_tokens_without_sending_an_extra_request(self):
         now, sleeps, calls = [100.0], [], []
         def sleep(seconds):
@@ -17,10 +27,10 @@ class ApiTests(unittest.TestCase):
             calls.append(args)
             return io.BytesIO(b'{}')
         api = SolvedApi('app', 'secret', transport, clock=lambda: now[0], sleep=sleep)
-        for _ in range(21):
+        for _ in range(201):
             api.get('/problems')
-        self.assertEqual(len(calls), 21)
-        self.assertEqual(sleeps, [3])
+        self.assertEqual(len(calls), 201)
+        self.assertEqual(sleeps, [1.5])
         self.assertEqual(api.tokens, 0)
 
     def test_local_wait_is_bounded_when_other_requests_keep_spending_tokens(self):

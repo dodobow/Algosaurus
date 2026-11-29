@@ -36,3 +36,26 @@ test('cancelling an analysis remains an AbortError with no automatic retry', asy
     await assert.rejects(pending, error => error.name === 'AbortError');
     assert.equal(calls, 1);
 });
+
+test('only an explicit refresh uses POST; viewing a profile uses GET', async () => {
+    const calls = [];
+    globalThis.fetch = async (input, options) => {
+        calls.push({ url: new URL(input), ...options });
+        return { ok: true, json: async () => ({ handle: 'test' }) };
+    };
+    await api.profile('test');
+    await api.profile('test', { refresh: true });
+    assert.equal(calls[0].method, 'GET');
+    assert.equal(calls[0].url.pathname, '/api/profile');
+    assert.equal(calls[1].method, 'POST');
+    assert.equal(calls[1].url.pathname, '/api/profile/refresh');
+    assert.deepEqual(JSON.parse(calls[1].body), { handle: 'test' });
+});
+
+test('daily limit and upstream cooldown retain distinct codes and retry messages', async () => {
+    for (const code of ['DAILY_REFRESH_LIMIT', 'UPSTREAM_COOLDOWN']) {
+        globalThis.fetch = async () => ({ ok: false, json: async () => ({ error: { code, message: 'limit', retryAfter: 30 } }) });
+        await assert.rejects(api.profile('test', { refresh: true }), error =>
+            error.code === code && error.retryAfter === 30 && error.message === (code === 'DAILY_REFRESH_LIMIT' ? 'limit' : 'limit (30초 후 재시도)'));
+    }
+});

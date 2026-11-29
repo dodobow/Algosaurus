@@ -14,6 +14,7 @@ async function search(refresh = true) {
     if (!handle) { alert('ID를 입력해주세요.'); $('solvedId').focus(); return; }
     const request = searchRequest.start();
     recommendationRequest.cancel();
+    if (refresh) { $('loginBtn').textContent = '조회 중...'; $('loginBtn').disabled = true; }
     try {
         const data = await api.profile(handle, { ...request, refresh });
         if (!request.current()) return;
@@ -28,12 +29,16 @@ async function search(refresh = true) {
         profile = data;
         await renderProfile();
         $('recommend-section').style.display = 'block';
+        if (data.refreshQuota) $('loginBtn').title = `오늘 남은 갱신 ${data.refreshQuota.remaining}/${data.refreshQuota.limit}회 · 마지막 갱신 ${new Date(data.snapshotAt * 1000).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' })} (한국시간)`;
     } catch (error) {
         pendingSelection = null;
         if (request.current() && error.name !== 'AbortError') {
+            if (!refresh && profile) return;
             showError($('result'), error);
             $('recommend-section').style.display = 'none';
         }
+    } finally {
+        if (request.current()) { $('loginBtn').textContent = '조회'; $('loginBtn').disabled = false; }
     }
 }
 
@@ -53,7 +58,7 @@ async function recommend(weak) {
     if (!request.current()) return;
     $('problem-view').textContent = '문제 찾는 중...';
     try {
-        const result = await api.recommend(settings, weak, request);
+        const result = await api.recommend({ ...settings, ...(data.snapshotAt !== undefined ? { snapshotAt: data.snapshotAt } : {}), ...(data.snapshotRevision ? { snapshotRevision: data.snapshotRevision } : {}) }, weak, request);
         const latest = await readSettings();
         if (!request.current() || profile !== data || contextKey(settings) !== contextKey(latest)) return;
         if (!result.problem) {
@@ -96,7 +101,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         $('solvedId').value = raw.solvedId;
         if (raw.savedProfile?.handle === raw.solvedId) {
             profile = raw.savedProfile; await renderProfile(); $('recommend-section').style.display = 'block';
-        } else await search(false);
+        }
+        await search(false);
     } else {
         $('result').replaceChildren(document.createElement('span'));
         $('result').children[0].textContent = '아이디를 입력하고';

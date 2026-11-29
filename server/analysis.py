@@ -8,7 +8,7 @@ BONUS_SATURATION_COUNT = 597
 
 
 def legacy_tag_rating(problems):
-    best = unique_rated(problems)
+    best = unique_solved(problems)
     top = best[:50]
     count = min(len(best), BONUS_SATURATION_COUNT)
     score = sum(problem['level'] for problem in top)
@@ -56,11 +56,18 @@ GROUPS = {
 def canonical_groups(catalog, mode, goal):
     aliases = {}
     for tag in catalog:
+        if not isinstance(tag, dict):
+            raise ApiError(502, 'INVALID_TAGS', '태그 목록 형식이 올바르지 않아.')
         key = tag.get('key')
         if not isinstance(key, str) or not key or not all(c.isascii() and (c.isalnum() or c in '_-') for c in key):
             raise ApiError(502, 'INVALID_TAGS', '태그 키 형식이 올바르지 않아.')
         aliases[key] = key
     for tag in catalog:
+        if (not isinstance(tag.get('parents', []), list)
+                or any(not isinstance(key, str) or key not in aliases for key in tag.get('parents', []))
+                or not isinstance(tag.get('aliases', []), list)
+                or any(not isinstance(alias, str) for alias in tag.get('aliases', []))):
+            raise ApiError(502, 'INVALID_TAGS', '태그 연결 정보가 올바르지 않아.')
         for alias in tag.get('aliases', []):
             aliases.setdefault(alias, tag['key'])
     groups = []
@@ -92,13 +99,15 @@ def tag_queries(handle, keys):
 
 
 def unique_rated(problems):
+    return [problem for problem in unique_solved(problems) if problem.get('givesNoRating') is False and problem['level'] > 0]
+
+
+def unique_solved(problems):
     best = {}
     for problem in problems:
         pid, level = problem.get('problemId'), problem.get('level')
         if not isinstance(pid, int) or not isinstance(level, int) or not 0 <= level <= 30:
             raise ApiError(502, 'INVALID_PROBLEM', '문제 난이도나 세트 ID가 올바르지 않아.')
-        if problem.get('givesNoRating') is not False or level == 0:
-            continue
         if pid not in best or level > best[pid]['level']:
             best[pid] = problem
     return sorted(best.values(), key=lambda problem: (-problem['level'], problem['problemId']))
@@ -113,7 +122,7 @@ def classify_groups(groups):
 
 
 def inner_score(problems):
-    levels = [problem['level'] for problem in unique_rated(problems)[:200]]
+    levels = [problem['level'] for problem in unique_solved(problems)[:200]]
     if len(levels) < 200:
         return {'status': 'insufficient', 'score': None, 'count': len(levels)}
     first, second, third, fourth = (sum(levels[i:i + 50]) for i in range(0, 200, 50))
